@@ -1,0 +1,32 @@
+[
+  {
+    "categorySlug": "announcements",
+    "title": "Welcome to HELIX Origin Discussions & Live Portal Launch",
+    "body": "Welcome to the central **HELIX Origin** Discussions Hub!\n\nThis repository hosts organization-wide discussions for every project under **HELIX Origin**, giving users and contributors one clean place to ask questions, propose ideas, share setups, and follow ecosystem announcements.\n\n### Live Portal & Documentation\n\n- **Organization Portal & Live Status Hub**: https://www.helix-origin.club/\n- **Portable Agent Ecosystem**: https://agents-ecosystem.helix-origin.club/\n- **Portable VS Code & VSCodium Manager**: https://portable-vscode-manager.helix-origin.club/\n- **Portable Python Manager**: https://portable-python-manager.helix-origin.club/\n- **Portable Node.js Manager**: https://portable-node-manager.helix-origin.club/\n- **Portable .NET Manager**: https://portable-dotnet-manager.helix-origin.club/\n\n### How to Use Categories\n\n| Category | Best For |\n|---|---|\n| **Announcements** | Official ecosystem updates, portal milestones, and cross-project news |\n| **General** | Open conversation, introductions, and meta feedback |\n| **Ideas** | Feature proposals, new `portable-*-manager` tool requests, and adapter ideas |\n| **Q&A** | Setup help, configuration questions, and troubleshooting (answers can be marked accepted) |\n| **Show and tell** | Sharing custom `.ini` profiles, portable drive setups, and agent workflows |\n\n### Reporting Bugs & Security Issues\n\n- **Reproducible bugs**: Please open a Bug Report directly in the specific project repository.\n- **Security vulnerabilities**: Never post publicly — follow [SECURITY.md](https://github.com/HELIX-Origin-Dev/.github/blob/main/SECURITY.md)."
+  },
+  {
+    "categorySlug": "general",
+    "title": "Introductions — What Are You Building with HELIX Origin?",
+    "body": "Say hello and let the community know what brings you to **HELIX Origin**!\n\nFeel free to share:\n\n- Which projects you are using (or exploring) — `agents-ecosystem`, `portable-vscode-manager`, `portable-python-manager`, `portable-node-manager`, or `portable-dotnet-manager`.\n- Your primary development environment (Windows PowerShell 7.x, Linux, macOS, multi-agent setups, USB/portable workstations).\n- Anything you would love to see improved or added next."
+  },
+  {
+    "categorySlug": "ideas",
+    "title": "Portable Toolchain & New Manager Wishlist",
+    "body": "Use this thread to suggest new self-contained, zero-admin `portable-*-manager` tools or shared features across our Windows PowerShell 7.x managers.\n\n### Ideas Worth Discussing\n\n- Additional portable toolchains (for example Go, Rust, Git, Java/Temurin, or CMake).\n- New opt-in `profiles/*.ini` presets.\n- Shared UX, backup/restore, or cross-manager integration improvements.\n\nWhen proposing a new manager or feature, include the upstream official download/checksum source (if applicable) and how it should maintain strict user-scoped portability."
+  },
+  {
+    "categorySlug": "ideas",
+    "title": "Portable Agent Ecosystem — New Agent Adapters, Skills & Workflows",
+    "body": "Have an idea for [`agents-ecosystem`](https://github.com/HELIX-Origin-Dev/agents-ecosystem)? Drop proposals here for:\n\n- Support for additional AI coding agents or updated native configuration layouts.\n- Portable, agent-neutral skills or command workflows.\n- Improvements to the native PowerShell 7 (`scripts/install.ps1`) and Bash (`scripts/install.sh`) installers.\n\nDocs reference: https://agents-ecosystem.helix-origin.club/"
+  },
+  {
+    "categorySlug": "q-a",
+    "title": "Getting Started, Troubleshooting & Portability FAQ",
+    "body": "Have a setup, configuration, or portability question across any **HELIX Origin** project? Ask it in **Q&A** (or reply here for quick pointers)!\n\n### Before Posting a Question\n\n1. Check the project's live documentation portal via https://www.helix-origin.club/#ecosystem.\n2. Confirm you are running the latest release listed at https://www.helix-origin.club/#releases.\n\n### What to Include for Fast Answers\n\n- Project name and release tag (e.g. `v0.1.0`).\n- OS and shell version (e.g. Windows 11 + PowerShell 7.x, or Linux/macOS Bash).\n- The exact command or menu option used and the expected vs. actual behavior.\n- Redacted log snippets — **never include tokens, secrets, credentials, or personal paths**."
+  },
+  {
+    "categorySlug": "show-and-tell",
+    "title": "Share Your Portable Dev Setups, INI Profiles & Agent Workflows",
+    "body": "Built a slick zero-admin portable workstation, custom `profiles/*.ini` preset, or multi-agent coding workflow using **HELIX Origin** tools?\n\nShare your setup, tips, or lessons learned here so others can learn from it! *(Remember to redact any personal paths, tokens, or secrets before posting config snippets.)*"
+  }
+]

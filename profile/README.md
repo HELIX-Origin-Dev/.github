@@ -7,8 +7,8 @@
 <br>
 
 [![Portal & Live Status](https://img.shields.io/badge/HELIX%20Origin-Portal%20%26%20Live%20Status-06b6d4?style=for-the-badge)](https://www.helix-origin.club/)
+[![Discussions Hub](https://img.shields.io/badge/Community-Discussions%20Hub-818cf8?style=for-the-badge)](https://github.com/orgs/HELIX-Origin-Dev/discussions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6366f1?style=for-the-badge)](https://github.com/HELIX-Origin-Dev)
-[![PowerShell 7.x](https://img.shields.io/badge/PowerShell-7.x-0284c7?style=for-the-badge)](https://www.helix-origin.club/#repositories)
 [![CI Verified](https://img.shields.io/badge/Releases-SHA--256%20Verified-10b981?style=for-the-badge)](https://www.helix-origin.club/#releases)
 
 </div>
@@ -41,6 +41,7 @@ Visit our primary hub at **[www.helix-origin.club](https://www.helix-origin.club
 
 ## Community & Resources
 
+- **Discussions Hub**: [HELIX Origin Discussions](https://github.com/orgs/HELIX-Origin-Dev/discussions) — central Q&A, ideas, announcements, and community hub for all projects.
 - **Portal & Live Status**: [www.helix-origin.club](https://www.helix-origin.club/)
 - **Contributing**: See [CONTRIBUTING.md](../CONTRIBUTING.md) before opening a pull request.
 - **Security**: Report vulnerabilities privately per [SECURITY.md](../SECURITY.md) — never open a public issue for security reports.

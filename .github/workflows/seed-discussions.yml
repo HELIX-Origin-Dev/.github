@@ -1,0 +1,37 @@
+name: Seed Organization Discussions
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview discussions to create without posting"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  discussions: write
+
+concurrency:
+  group: seed-discussions
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    name: Seed Starter Organization Discussions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Seed discussions from discussions/seed.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: node scripts/seed-discussions.mjs

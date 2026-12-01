@@ -4,10 +4,10 @@
 
 | Need | Channel |
 |---|---|
+| Questions, ideas & community chat | [HELIX Origin Discussions Hub](https://github.com/orgs/HELIX-Origin-Dev/discussions) |
 | Live status & docs directory | [HELIX Origin Portal](https://www.helix-origin.club/) |
 | Reproducible bug | Open a **Bug Report** issue in the relevant repository |
-| Enhancement or new capability | Open a **Feature Request** issue in the relevant repository |
-| Usage question | Check the project's `*.helix-origin.club` documentation portal first, then open an issue or discussion |
+| Enhancement or new capability | Open a **Feature Request** issue in the relevant repository or start a topic in **Ideas** |
 | Security vulnerability | Follow [SECURITY.md](SECURITY.md) — do not open a public issue |
 
 ## Before Opening an Issue
