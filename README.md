@@ -1,0 +1,14 @@
+# HELIX Origin — Organization Profile & Community Health Repository
+
+This repository provides the public GitHub organization profile and default community health files for **HELIX Origin**.
+
+## Contents
+
+- [`profile/README.md`](profile/README.md) — Public landing page rendered on [github.com/HELIX-Origin-Dev](https://github.com/HELIX-Origin-Dev).
+- [`SECURITY.md`](SECURITY.md) — Default organization-wide security and vulnerability reporting policy.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — Default contribution standards and pull request workflow.
+- [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — Default community standards across organization repositories.
+- [`SUPPORT.md`](SUPPORT.md) — Guidance on where to ask questions, report bugs, or request features.
+- [`ISSUE_TEMPLATE/`](ISSUE_TEMPLATE/) & [`PULL_REQUEST_TEMPLATE.md`](PULL_REQUEST_TEMPLATE.md) — Default issue forms and pull request checklist used by repositories without local overrides.
+
+> Individual repositories may define their own community health files or templates to override these defaults where project-specific detail is needed.

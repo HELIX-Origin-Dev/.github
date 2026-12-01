@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: HELIX Origin Portal & Live Status
+    url: https://www.helix-origin.club/
+    about: Check live CI/CD status, latest releases, and documentation links across all HELIX Origin projects.
+  - name: Security Policy
+    url: https://github.com/HELIX-Origin-Dev/.github/blob/main/SECURITY.md
+    about: Do not report security vulnerabilities in public issues. Follow our private disclosure process.
