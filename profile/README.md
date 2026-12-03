@@ -25,16 +25,15 @@ Visit our primary hub at **[www.helix-origin.club](https://www.helix-origin.club
 
 ## Portable Windows Toolchains
 
-Zero-admin **PowerShell 7.x** managers for downloading, checksum-verifying, isolating (`data\`), configuring (`.ini` profiles), updating, switching, and cleanly uninstalling portable Windows developer toolchains:
+Zero-admin **PowerShell 7.x** tooling for downloading, checksum-verifying, isolating (`data\`), configuring (modular per-tool `.ini` configs & profiles), updating, and cleanly uninstalling **pure portable `.zip`** Windows developer toolchains:
 
-| Project | Toolchain | Highlights | Docs | Latest Release |
+| Project | Scope | Highlights | Docs | Status / Release |
 |---|---|---|---|---|
-| **[portable-vscode-manager](https://github.com/HELIX-Origin-Dev/portable-vscode-manager)** | VS Code & VSCodium | Portable Mode editor installs, HKCU Explorer menus, INI profiles & auto-wired portable dependencies. | [Docs](https://portable-vscode-manager.helix-origin.club/) | <a href="https://github.com/HELIX-Origin-Dev/portable-vscode-manager/releases"><img src="https://img.shields.io/github/v/release/HELIX-Origin-Dev/portable-vscode-manager?style=flat-square&amp;color=06b6d4" alt="Release" height="20"></a> |
-| **[portable-python-manager](https://github.com/HELIX-Origin-Dev/portable-python-manager)** | Python (CPython) | Official PSF standalone builds, PEP 514 HKCU integration, isolated `pip`/venvs & multi-version switching. | [Docs](https://portable-python-manager.helix-origin.club/) | <a href="https://github.com/HELIX-Origin-Dev/portable-python-manager/releases"><img src="https://img.shields.io/github/v/release/HELIX-Origin-Dev/portable-python-manager?style=flat-square&amp;color=06b6d4" alt="Release" height="20"></a> |
-| **[portable-node-manager](https://github.com/HELIX-Origin-Dev/portable-node-manager)** | Node.js | Official `nodejs.org` ZIPs with SHA-256 checks, isolated npm/Corepack caches & version switching. | [Docs](https://portable-node-manager.helix-origin.club/) | <a href="https://github.com/HELIX-Origin-Dev/portable-node-manager/releases"><img src="https://img.shields.io/github/v/release/HELIX-Origin-Dev/portable-node-manager?style=flat-square&amp;color=06b6d4" alt="Release" height="20"></a> |
-| **[portable-dotnet-manager](https://github.com/HELIX-Origin-Dev/portable-dotnet-manager)** | .NET SDK & Runtimes | Official Microsoft releases with SHA-512 checks, isolated NuGet caches, side-by-side SDKs & `DOTNET_ROOT` switching. | [Docs](https://portable-dotnet-manager.helix-origin.club/) | <a href="https://github.com/HELIX-Origin-Dev/portable-dotnet-manager/releases"><img src="https://img.shields.io/github/v/release/HELIX-Origin-Dev/portable-dotnet-manager?style=flat-square&amp;color=06b6d4" alt="Release" height="20"></a> |
+| **[portable-toolchain-manager](https://github.com/HELIX-Origin-Dev/portable-toolchain-manager)** | 38+ IDEs, SDKs, Compilers & CLIs | Unified flicker-free PowerShell 7 TUI & headless CLI (`--list`, `--search`, `--install`, `--update`, `--profiles`), strictly pure `.zip` only (zero SFX/installers), official HKCU registry keys only, and modular `config\toolchains\<id>.ini` + `profiles\<id>\*.ini`. | [Docs](https://portable-toolchain-manager.helix-origin.club/) | <a href="https://github.com/HELIX-Origin-Dev/portable-toolchain-manager/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/HELIX-Origin-Dev/portable-toolchain-manager/ci.yml?style=flat-square&amp;label=CI" alt="CI Status" height="20"></a> |
 
-> Looking for another Windows CLI toolchain? Suggest or upvote upcoming `portable-*-manager` repositories in the [HELIX Origin Discussions Hub](https://github.com/orgs/HELIX-Origin-Dev/discussions).
+> **Archived legacy single-toolchain repositories** (consolidated into **[portable-toolchain-manager](https://github.com/HELIX-Origin-Dev/portable-toolchain-manager)**): [portable-vscode-manager](https://github.com/HELIX-Origin-Dev/portable-vscode-manager), [portable-python-manager](https://github.com/HELIX-Origin-Dev/portable-python-manager), [portable-node-manager](https://github.com/HELIX-Origin-Dev/portable-node-manager), and [portable-dotnet-manager](https://github.com/HELIX-Origin-Dev/portable-dotnet-manager).
+>
+> Looking for another pure-ZIP Windows toolchain, SDK, or per-tool profile? Suggest or upvote additions in the [HELIX Origin Discussions Hub](https://github.com/orgs/HELIX-Origin-Dev/discussions).
 
 ## Ecosystem, Utilities & Portal
 
