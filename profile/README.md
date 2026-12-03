@@ -19,7 +19,7 @@
 
 ## About HELIX Origin
 
-**HELIX Origin** builds self-contained portable Windows developer toolchains, cross-agent AI workflow infrastructure, and native system utilities designed for zero-bloat reliability. Every flagship project emphasizes clean isolation, reproducible builds, automated CI verification, and clear documentation.
+**HELIX Origin** builds Windows developer toolchain management, cross-agent AI workflow infrastructure, and native system utilities designed for zero-bloat reliability. Every flagship project emphasizes clean isolation, reproducible builds, automated CI verification, and clear documentation.
 
 Visit our primary hub at **[www.helix-origin.club](https://www.helix-origin.club/)** for live repository CI/CD health, latest releases, activity telemetry, and direct access to every documentation portal.
 
@@ -29,7 +29,7 @@ Unified **PowerShell 7.x** tooling giving you complete control over Windows deve
 
 | Project | Scope | Highlights | Docs | Status / Release |
 |---|---|---|---|---|
-| **[toolchain-manager](https://github.com/HELIX-Origin-Dev/toolchain-manager)** | 51+ IDEs, SDKs, Compilers, Databases & AI Runtimes | Flicker-free PowerShell 7 TUI & headless CLI (`--list`, `--search`, `--install`, `--update`, `--uninstall`, `--profiles`), official silent custom-dir installers + optional Portable mode (`M` toggle), Visual Studio `[Workloads]`, universal uninstaller & safe config migration. | [Docs](https://toolchain-manager.helix-origin.club/) | <a href="https://github.com/HELIX-Origin-Dev/toolchain-manager/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/HELIX-Origin-Dev/toolchain-manager/ci.yml?style=flat-square&amp;label=CI" alt="CI Status" height="20"></a> |
+| **[toolchain-manager](https://github.com/HELIX-Origin-Dev/toolchain-manager)** | 51+ IDEs, SDKs, Compilers, Databases & AI Runtimes | Flicker-free PowerShell 7 TUI & headless CLI (`--list`, `--search`, `--install`, `--update`, `--uninstall`, `--profiles`), official silent custom-dir installers + optional Portable mode (`M` toggle), Visual Studio `[Workloads]`, universal uninstaller & safe config migration. | [Docs](https://toolchain-manager.helix-origin.club/) | <a href="https://github.com/HELIX-Origin-Dev/toolchain-manager/releases"><img src="https://img.shields.io/github/v/release/HELIX-Origin-Dev/toolchain-manager?style=flat-square&amp;color=06b6d4" alt="Release" height="20"></a> <a href="https://github.com/HELIX-Origin-Dev/toolchain-manager/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/HELIX-Origin-Dev/toolchain-manager/ci.yml?style=flat-square&amp;label=CI" alt="CI Status" height="20"></a> |
 
 > Looking for another Windows toolchain, IDE, SDK, database, or local AI runtime that supports silent custom-directory installation? Suggest or upvote additions in the [HELIX Origin Discussions Hub](https://github.com/orgs/HELIX-Origin-Dev/discussions).
 
@@ -37,15 +37,15 @@ Unified **PowerShell 7.x** tooling giving you complete control over Windows deve
 
 | Project | Category | Description | Docs | Latest Release |
 |---|---|---|---|---|
-| **[agents-ecosystem](https://github.com/HELIX-Origin-Dev/agents-ecosystem)** | AI Agent Infrastructure | Portable source-of-truth rules, skills, subagents, commands & plugins synced across 6 coding agents via native PowerShell 7 & Bash installers. | [Docs](https://agents-ecosystem.helix-origin.club/) | <a href="https://github.com/HELIX-Origin-Dev/agents-ecosystem/releases"><img src="https://img.shields.io/github/v/release/HELIX-Origin-Dev/agents-ecosystem?style=flat-square&amp;color=06b6d4" alt="Release" height="20"></a> |
+| **[agents-ecosystem](https://github.com/HELIX-Origin-Dev/agents-ecosystem)** | AI Agent Infrastructure | Source-of-truth rules, skills (GitHub Pages, mdBook, hub, org profile & release standards), subagents, commands & plugins synced across 6 coding agents via native PowerShell 7 & Bash installers. | [Docs](https://agents-ecosystem.helix-origin.club/) | <a href="https://github.com/HELIX-Origin-Dev/agents-ecosystem/releases"><img src="https://img.shields.io/github/v/release/HELIX-Origin-Dev/agents-ecosystem?style=flat-square&amp;color=06b6d4" alt="Release" height="20"></a> |
 | **[windows-utilities-menu](https://github.com/HELIX-Origin-Dev/windows-utilities-menu)** | Windows System Utilities | Portable PowerShell 7.x & Batch Windows 11 system management CLI and compact TUI with 67 native utilities across 9 categories, live search, `--dry-run` previews & pluggable modules. | [Docs](https://windows-utilities-menu.helix-origin.club/) | <a href="https://github.com/HELIX-Origin-Dev/windows-utilities-menu/releases"><img src="https://img.shields.io/github/v/release/HELIX-Origin-Dev/windows-utilities-menu?style=flat-square&amp;color=06b6d4" alt="Release" height="20"></a> |
 | **[HELIX-Origin-Dev.github.io](https://github.com/HELIX-Origin-Dev/HELIX-Origin-Dev.github.io)** | Organization Portal | Official HELIX Origin portal, live CI/CD status matrix, release changelog feed & documentation hub on GitHub Pages. | [Portal](https://www.helix-origin.club/) | <a href="https://www.helix-origin.club/#status"><img src="https://img.shields.io/badge/Status-Live-10b981?style=flat-square" alt="Live" height="20"></a> |
 
 ## Engineering Principles
 
-- **Zero-Admin Portability**: Windows toolchains operate strictly within user-scoped paths and `HKCU` boundaries with clean, reversible uninstallation and zero system-wide pollution.
+- **Clean, Reversible Installations**: Windows toolchains support official silent custom-directory installers and optional self-contained Portable mode (`data\` + `HKCU` boundaries) with universal discovery and clean uninstallation.
 - **Verified Releases**: Automated release workflows audit strict runtime allowlists and publish deterministic archives paired with `.sha256` checksums.
-- **Continuous Verification**: Repositories run syntax/AST validation, static analysis, isolated behavioral tests, and automated documentation builds via GitHub Actions.
+- **Continuous Verification**: Repositories run syntax/AST validation, static analysis, isolated behavioral tests, and GitHub Actions-deployed mdBook documentation with enforced HTTPS across `*.helix-origin.club`.
 - **Strict Secret Hygiene**: Tracked files, logs, and templates never contain credentials, tokens, or machine-specific local paths.
 
 ## Community & Resources

@@ -17,16 +17,16 @@
   {
     "categorySlug": "ideas",
     "title": "Portable Agent Ecosystem — New Agent Adapters, Skills & Workflows",
-    "body": "Have an idea for [`agents-ecosystem`](https://github.com/HELIX-Origin-Dev/agents-ecosystem)? Drop proposals here for:\n\n- Support for additional AI coding agents or updated native configuration layouts.\n- Portable, agent-neutral skills or command workflows.\n- Improvements to the native PowerShell 7 (`scripts/install.ps1`) and Bash (`scripts/install.sh`) installers.\n\nDocs reference: https://agents-ecosystem.helix-origin.club/"
+    "body": "Have an idea for [`agents-ecosystem`](https://github.com/HELIX-Origin-Dev/agents-ecosystem)? Drop proposals here for:\n\n- Support for additional AI coding agents or updated native configuration layouts.\n- Reusable standards skills (GitHub Pages, mdBook, hub, org profile, release notes) and command workflows.\n- Improvements to the native PowerShell 7 (`scripts/install.ps1`) and Bash (`scripts/install.sh`) installers.\n\nDocs reference: https://agents-ecosystem.helix-origin.club/"
   },
   {
     "categorySlug": "q-a",
     "title": "Getting Started, Troubleshooting & Portability FAQ",
-    "body": "Have a setup, configuration, or portability question across any **HELIX Origin** project? Ask it in **Q&A** (or reply here for quick pointers)!\n\n### Before Posting a Question\n\n1. Check the project's live documentation portal via https://www.helix-origin.club/#ecosystem.\n2. Confirm you are running the latest release listed at https://www.helix-origin.club/#releases.\n\n### What to Include for Fast Answers\n\n- Project name and release tag (e.g. `v0.1.0`).\n- OS and shell version (e.g. Windows 11 + PowerShell 7.x, or Linux/macOS Bash).\n- The exact command or menu option used and the expected vs. actual behavior.\n- Redacted log snippets — **never include tokens, secrets, credentials, or personal paths**."
+    "body": "Have a setup, configuration, or portability question across any **HELIX Origin** project? Ask it in **Q&A** (or reply here for quick pointers)!\n\n### Before Posting a Question\n\n1. Check the project's live documentation portal via https://www.helix-origin.club/#ecosystem.\n2. Confirm you are running the latest release listed at https://www.helix-origin.club/#releases.\n\n### What to Include for Fast Answers\n\n- Project name and release tag (e.g. `v0.3.0`).\n- OS and shell version (e.g. Windows 11 + PowerShell 7.x, or Linux/macOS Bash).\n- The exact command or menu option used and the expected vs. actual behavior.\n- Redacted log snippets — **never include tokens, secrets, credentials, or personal paths**."
   },
   {
     "categorySlug": "show-and-tell",
-    "title": "Share Your Portable Dev Setups, INI Profiles & Agent Workflows",
-    "body": "Built a slick zero-admin portable workstation, custom `profiles/*.ini` preset, or multi-agent coding workflow using **HELIX Origin** tools?\n\nShare your setup, tips, or lessons learned here so others can learn from it! *(Remember to redact any personal paths, tokens, or secrets before posting config snippets.)*"
+    "title": "Share Your Dev Setups, INI Profiles & Agent Workflows",
+    "body": "Built a slick custom-directory or portable workstation, custom `profiles/*.ini` preset, or multi-agent coding workflow using **HELIX Origin** tools?\n\nShare your setup, tips, or lessons learned here so others can learn from it! *(Remember to redact any personal paths, tokens, or secrets before posting config snippets.)*"
   }
 ]
