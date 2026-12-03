@@ -36,18 +36,36 @@ jobs:
             if (!Array.isArray(data) || data.length === 0) {
               throw new Error("discussions/seed.json must be a non-empty array.");
             }
-            const seen = new Set();
+            const seenIds = new Set();
+            const seenTitles = new Set();
             for (const [i, item] of data.entries()) {
-              for (const field of ["categorySlug", "title", "body"]) {
+              for (const field of ["id", "categorySlug", "title", "body"]) {
                 if (typeof item[field] !== "string" || !item[field].trim()) {
                   throw new Error(`Entry ${i} missing non-empty "${field}".`);
                 }
               }
-              const key = item.title.trim().toLowerCase();
-              if (seen.has(key)) {
-                throw new Error(`Duplicate discussion title: "${item.title}"`);
+              const idKey = item.id.trim().toLowerCase();
+              if (!/^[a-z0-9-]+$/.test(idKey)) {
+                throw new Error(`Entry ${i} id "${item.id}" must be lowercase kebab-case.`);
               }
-              seen.add(key);
+              if (seenIds.has(idKey)) {
+                throw new Error(`Duplicate discussion seed id: "${item.id}"`);
+              }
+              seenIds.add(idKey);
+              const allTitles = [item.title];
+              if (item.legacyTitles !== undefined) {
+                if (!Array.isArray(item.legacyTitles) || item.legacyTitles.some((t) => typeof t !== "string" || !t.trim())) {
+                  throw new Error(`Entry ${i} legacyTitles must be an array of non-empty strings.`);
+                }
+                allTitles.push(...item.legacyTitles);
+              }
+              for (const t of allTitles) {
+                const key = t.trim().toLowerCase();
+                if (seenTitles.has(key)) {
+                  throw new Error(`Duplicate discussion title or legacyTitle: "${t}"`);
+                }
+                seenTitles.add(key);
+              }
             }
             console.log(`[PASS] Validated ${data.length} discussion seed entries.`);
           '

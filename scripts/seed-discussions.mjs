@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
- * HELIX Origin — Idempotent GitHub Discussions Seeder
+ * HELIX Origin — Idempotent GitHub Discussions Seeder (Upsert & Deduplicate)
  * Zero-dependency Node.js 20+ script used by .github/workflows/seed-discussions.yml
- * to seed starter organization discussions without duplicating existing titles.
+ * to create missing starter discussions, update existing seeded discussions in-place
+ * (matched by embedded seed ID marker or current/legacy titles), and deduplicate
+ * duplicate threads deterministically while preserving the most active/oldest thread.
  */
 
 import { appendFile, readFile } from 'node:fs/promises';
@@ -16,11 +18,38 @@ const REPOSITORY = process.env.GITHUB_REPOSITORY || 'HELIX-Origin-Dev/.github';
 const [OWNER, NAME] = REPOSITORY.split('/');
 const TOKEN = process.env.GITHUB_TOKEN || '';
 const DRY_RUN = String(process.env.DRY_RUN || 'false').toLowerCase() === 'true';
+const DEDUPLICATE = String(process.env.DEDUPLICATE ?? 'true').toLowerCase() !== 'false';
 const STEP_SUMMARY = process.env.GITHUB_STEP_SUMMARY || '';
+
+const SEED_MARKER_RE = /<!--\s*helix-seed-id:\s*([a-z0-9-]+)\s*-->/i;
 
 if (!TOKEN) {
   console.error('Missing GITHUB_TOKEN environment variable.');
   process.exit(1);
+}
+
+function normalizeText(value) {
+  return String(value || '').replace(/\r\n/g, '\n').trim();
+}
+
+function normalizeTitle(value) {
+  return normalizeText(value).toLowerCase();
+}
+
+function extractSeedId(body) {
+  const match = String(body || '').match(SEED_MARKER_RE);
+  return match ? match[1].toLowerCase() : null;
+}
+
+function buildSeededBody(body, seedId) {
+  const cleaned = normalizeText(body).replace(SEED_MARKER_RE, '').trim();
+  return `${cleaned}\n\n<!-- helix-seed-id: ${seedId} -->`;
+}
+
+function compareKeeperPriority(a, b) {
+  const commentsDiff = (b.comments?.totalCount || 0) - (a.comments?.totalCount || 0);
+  if (commentsDiff !== 0) return commentsDiff;
+  return (a.number || 0) - (b.number || 0);
 }
 
 async function graphql(query, variables = {}) {
@@ -56,7 +85,16 @@ async function fetchRepoAndExistingDiscussions() {
         }
         discussions(first: 100, after: $cursor) {
           pageInfo { hasNextPage endCursor }
-          nodes { number title url }
+          nodes {
+            id
+            number
+            title
+            body
+            url
+            createdAt
+            category { id name slug }
+            comments { totalCount }
+          }
         }
       }
     }
@@ -96,12 +134,41 @@ async function createDiscussion(repositoryId, categoryId, title, body) {
         title: $title,
         body: $body
       }) {
-        discussion { number title url }
+        discussion { id number title url }
       }
     }
   `;
   const data = await graphql(mutation, { repositoryId, categoryId, title, body });
   return data.createDiscussion.discussion;
+}
+
+async function updateDiscussion(discussionId, categoryId, title, body) {
+  const mutation = `
+    mutation($discussionId: ID!, $categoryId: ID!, $title: String!, $body: String!) {
+      updateDiscussion(input: {
+        discussionId: $discussionId,
+        categoryId: $categoryId,
+        title: $title,
+        body: $body
+      }) {
+        discussion { id number title url }
+      }
+    }
+  `;
+  const data = await graphql(mutation, { discussionId, categoryId, title, body });
+  return data.updateDiscussion.discussion;
+}
+
+async function deleteDiscussion(id) {
+  const mutation = `
+    mutation($id: ID!) {
+      deleteDiscussion(input: { id: $id }) {
+        discussion { number title }
+      }
+    }
+  `;
+  const data = await graphql(mutation, { id });
+  return data.deleteDiscussion.discussion;
 }
 
 async function main() {
@@ -111,7 +178,7 @@ async function main() {
     throw new Error(`No discussion entries found in ${SEED_PATH}.`);
   }
 
-  console.log(`Inspecting discussions in ${REPOSITORY} (dry_run=${DRY_RUN})...`);
+  console.log(`Inspecting discussions in ${REPOSITORY} (dry_run=${DRY_RUN}, deduplicate=${DEDUPLICATE})...`);
   const { repoId, hasDiscussionsEnabled, categories, existing } = await fetchRepoAndExistingDiscussions();
 
   if (!hasDiscussionsEnabled) {
@@ -119,28 +186,36 @@ async function main() {
   }
 
   const categoryBySlug = new Map(categories.map((c) => [c.slug.toLowerCase(), c]));
-  const existingTitles = new Set(existing.map((d) => d.title.trim().toLowerCase()));
+  const claimedIds = new Set();
+  const deletedIds = new Set();
 
   const summaryLines = [
-    `## HELIX Origin Discussions Seed Report`,
+    '## HELIX Origin Discussions Seed Report',
     '',
     `- **Repository**: \`${REPOSITORY}\``,
     `- **Mode**: \`${DRY_RUN ? 'dry-run' : 'apply'}\``,
+    `- **Deduplicate**: \`${DEDUPLICATE}\``,
     '',
-    '| Category | Title | Action | Link |',
-    '|---|---|---|---|',
+    '| Seed ID | Category | Title | Action | Link |',
+    '|---|---|---|---|---|',
   ];
 
   let createdCount = 0;
+  let updatedCount = 0;
   let skippedCount = 0;
+  let deduplicatedCount = 0;
 
   for (const item of entries) {
+    const seedId = String(item.id || '').trim().toLowerCase();
     const slug = String(item.categorySlug || '').trim().toLowerCase();
-    const title = String(item.title || '').trim();
-    const body = String(item.body || '').trim();
+    const title = normalizeText(item.title);
+    const rawBody = normalizeText(item.body);
+    const legacyTitles = Array.isArray(item.legacyTitles)
+      ? item.legacyTitles.map((t) => normalizeTitle(t)).filter(Boolean)
+      : [];
 
-    if (!slug || !title || !body) {
-      throw new Error(`Invalid seed entry (missing categorySlug, title, or body): ${JSON.stringify(item)}`);
+    if (!seedId || !/^[a-z0-9-]+$/.test(seedId) || !slug || !title || !rawBody) {
+      throw new Error(`Invalid seed entry (requires kebab-case id, categorySlug, title, body): ${JSON.stringify(item)}`);
     }
 
     const cat = categoryBySlug.get(slug);
@@ -149,29 +224,110 @@ async function main() {
       throw new Error(`Unknown discussion category slug "${slug}". Available: ${available}`);
     }
 
-    if (existingTitles.has(title.toLowerCase())) {
-      const match = existing.find((d) => d.title.trim().toLowerCase() === title.toLowerCase());
-      console.log(`[SKIP] Already exists: "${title}"`);
-      summaryLines.push(`| ${cat.name} | ${title} | Skipped (exists) | ${match?.url ? `[#${match.number}](${match.url})` : '—'} |`);
-      skippedCount += 1;
-      continue;
-    }
+    const desiredBody = buildSeededBody(rawBody, seedId);
+    const matchTitleSet = new Set([normalizeTitle(title), ...legacyTitles]);
 
-    if (DRY_RUN) {
-      console.log(`[DRY-RUN] Would create [${cat.name}] "${title}"`);
-      summaryLines.push(`| ${cat.name} | ${title} | Would create | — |`);
+    const matches = existing.filter((d) => {
+      if (deletedIds.has(d.id) || claimedIds.has(d.id)) return false;
+      const embeddedId = extractSeedId(d.body);
+      if (embeddedId) return embeddedId === seedId;
+      return matchTitleSet.has(normalizeTitle(d.title));
+    });
+
+    if (matches.length === 0) {
+      if (DRY_RUN) {
+        console.log(`[DRY-RUN] Would create [${seedId}] [${cat.name}] "${title}"`);
+        summaryLines.push(`| \`${seedId}\` | ${cat.name} | ${title} | Would create | — |`);
+        createdCount += 1;
+        continue;
+      }
+
+      const created = await createDiscussion(repoId, cat.id, title, desiredBody);
+      console.log(`[CREATED] #${created.number} [${seedId}] [${cat.name}] "${created.title}" -> ${created.url}`);
+      summaryLines.push(`| \`${seedId}\` | ${cat.name} | ${created.title} | Created | [#${created.number}](${created.url}) |`);
+      claimedIds.add(created.id);
       createdCount += 1;
       continue;
     }
 
-    const created = await createDiscussion(repoId, cat.id, title, body);
-    console.log(`[CREATED] #${created.number} [${cat.name}] "${created.title}" -> ${created.url}`);
-    summaryLines.push(`| ${cat.name} | ${created.title} | Created | [#${created.number}](${created.url}) |`);
-    existingTitles.add(title.toLowerCase());
-    createdCount += 1;
+    matches.sort(compareKeeperPriority);
+    const [keeper, ...duplicates] = matches;
+    claimedIds.add(keeper.id);
+
+    const needsTitleUpdate = normalizeText(keeper.title) !== title;
+    const needsBodyUpdate = normalizeText(keeper.body) !== desiredBody;
+    const needsCategoryUpdate = keeper.category?.id !== cat.id;
+
+    if (needsTitleUpdate || needsBodyUpdate || needsCategoryUpdate) {
+      const reasons = [
+        needsTitleUpdate ? 'title' : null,
+        needsBodyUpdate ? 'body' : null,
+        needsCategoryUpdate ? 'category' : null,
+      ].filter(Boolean).join(', ');
+
+      if (DRY_RUN) {
+        console.log(`[DRY-RUN] Would update #${keeper.number} [${seedId}] (${reasons}) -> "${title}"`);
+        summaryLines.push(`| \`${seedId}\` | ${cat.name} | ${title} | Would update (${reasons}) | [#${keeper.number}](${keeper.url}) |`);
+        updatedCount += 1;
+      } else {
+        const updated = await updateDiscussion(keeper.id, cat.id, title, desiredBody);
+        console.log(`[UPDATED] #${updated.number} [${seedId}] (${reasons}) -> ${updated.url}`);
+        summaryLines.push(`| \`${seedId}\` | ${cat.name} | ${updated.title} | Updated (${reasons}) | [#${updated.number}](${updated.url}) |`);
+        updatedCount += 1;
+      }
+    } else {
+      console.log(`[SKIP] Up-to-date #${keeper.number} [${seedId}] "${keeper.title}"`);
+      summaryLines.push(`| \`${seedId}\` | ${cat.name} | ${keeper.title} | Skipped (up-to-date) | [#${keeper.number}](${keeper.url}) |`);
+      skippedCount += 1;
+    }
+
+    if (DEDUPLICATE && duplicates.length > 0) {
+      for (const dup of duplicates) {
+        deletedIds.add(dup.id);
+        if (DRY_RUN) {
+          console.log(`[DRY-RUN] Would delete duplicate #${dup.number} for [${seedId}] (keeping #${keeper.number}): "${dup.title}"`);
+          summaryLines.push(`| \`${seedId}\` | ${dup.category?.name || cat.name} | ${dup.title} | Would delete duplicate (kept #${keeper.number}) | [#${dup.number}](${dup.url}) |`);
+        } else {
+          await deleteDiscussion(dup.id);
+          console.log(`[DEDUPED] Deleted duplicate #${dup.number} for [${seedId}] (kept #${keeper.number}): "${dup.title}"`);
+          summaryLines.push(`| \`${seedId}\` | ${dup.category?.name || cat.name} | ${dup.title} | Deleted duplicate (kept #${keeper.number}) | #${dup.number} |`);
+        }
+        deduplicatedCount += 1;
+      }
+    }
   }
 
-  console.log(`Done. Created/planned: ${createdCount}, Skipped: ${skippedCount}`);
+  // Secondary pass: deduplicate any remaining unseeded discussions with identical (category, title)
+  if (DEDUPLICATE) {
+    const byKey = new Map();
+    for (const d of existing) {
+      if (deletedIds.has(d.id) || claimedIds.has(d.id)) continue;
+      const key = `${(d.category?.slug || '').toLowerCase()}::${normalizeTitle(d.title)}`;
+      if (!byKey.has(key)) byKey.set(key, []);
+      byKey.get(key).push(d);
+    }
+    for (const group of byKey.values()) {
+      if (group.length < 2) continue;
+      group.sort(compareKeeperPriority);
+      const [keeper, ...duplicates] = group;
+      for (const dup of duplicates) {
+        deletedIds.add(dup.id);
+        if (DRY_RUN) {
+          console.log(`[DRY-RUN] Would delete exact-title duplicate #${dup.number} (keeping #${keeper.number}): "${dup.title}"`);
+          summaryLines.push(`| — | ${dup.category?.name || '—'} | ${dup.title} | Would delete duplicate (kept #${keeper.number}) | [#${dup.number}](${dup.url}) |`);
+        } else {
+          await deleteDiscussion(dup.id);
+          console.log(`[DEDUPED] Deleted exact-title duplicate #${dup.number} (kept #${keeper.number}): "${dup.title}"`);
+          summaryLines.push(`| — | ${dup.category?.name || '—'} | ${dup.title} | Deleted duplicate (kept #${keeper.number}) | #${dup.number} |`);
+        }
+        deduplicatedCount += 1;
+      }
+    }
+  }
+
+  console.log(
+    `Done. Created: ${createdCount}, Updated: ${updatedCount}, Skipped: ${skippedCount}, Deduplicated: ${deduplicatedCount}`,
+  );
 
   if (STEP_SUMMARY) {
     await appendFile(STEP_SUMMARY, `${summaryLines.join('\n')}\n`, 'utf8');

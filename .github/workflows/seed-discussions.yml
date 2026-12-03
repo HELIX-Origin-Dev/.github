@@ -4,9 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Preview discussions to create without posting"
+        description: "Preview creates, updates, and duplicate removals without mutating"
         required: false
         default: false
+        type: boolean
+      deduplicate:
+        description: "Remove duplicate discussions while keeping the most active / oldest thread"
+        required: false
+        default: true
         type: boolean
 
 permissions:
@@ -19,7 +24,7 @@ concurrency:
 
 jobs:
   seed:
-    name: Seed Starter Organization Discussions
+    name: Seed, Update & Deduplicate Organization Discussions
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -30,8 +35,9 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Seed discussions from discussions/seed.json
+      - name: Sync discussions from discussions/seed.json
         env:
           GITHUB_TOKEN: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run }}
+          DEDUPLICATE: ${{ inputs.deduplicate }}
         run: node scripts/seed-discussions.mjs

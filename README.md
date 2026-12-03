@@ -10,7 +10,7 @@ This repository provides the public GitHub organization profile and default comm
 - [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — Default community standards across organization repositories.
 - [`SUPPORT.md`](SUPPORT.md) — Guidance on where to ask questions, report bugs, or request features.
 - [`ISSUE_TEMPLATE/`](ISSUE_TEMPLATE/) & [`PULL_REQUEST_TEMPLATE.md`](PULL_REQUEST_TEMPLATE.md) — Default issue forms and pull request checklist used by repositories without local overrides.
-- [`discussions/seed.json`](discussions/seed.json), [`scripts/seed-discussions.mjs`](scripts/seed-discussions.mjs), & [`.github/workflows/seed-discussions.yml`](.github/workflows/seed-discussions.yml) — Idempotent workflow for seeding starter discussions in the [HELIX Origin Discussions Hub](https://github.com/orgs/HELIX-Origin-Dev/discussions).
+- [`discussions/seed.json`](discussions/seed.json), [`scripts/seed-discussions.mjs`](scripts/seed-discussions.mjs), & [`.github/workflows/seed-discussions.yml`](.github/workflows/seed-discussions.yml) — Idempotent workflow for creating, updating in-place (via embedded seed ID markers & `legacyTitles`), and deduplicating starter discussions in the [HELIX Origin Discussions Hub](https://github.com/orgs/HELIX-Origin-Dev/discussions).
 - [`.github/workflows/validate.yml`](.github/workflows/validate.yml) — Automated CI check validating `discussions/seed.json`, `scripts/seed-discussions.mjs`, and relative Markdown links.
 
 > Individual repositories may define their own community health files or templates to override these defaults where project-specific detail is needed.
