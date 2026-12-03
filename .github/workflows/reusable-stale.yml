@@ -1,0 +1,58 @@
+name: Reusable Stale Issue & PR Automation
+
+on:
+  workflow_call:
+    inputs:
+      days_before_issue_stale:
+        required: false
+        default: 60
+        type: number
+      days_before_pr_stale:
+        required: false
+        default: 30
+        type: number
+      days_before_close:
+        required: false
+        default: 14
+        type: number
+    secrets:
+      PAT_TOKEN:
+        description: "Optional org-wide PAT for elevated permissions (falls back to GITHUB_TOKEN)"
+        required: false
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    name: Mark & Close Stale Issues and PRs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Run actions/stale
+        uses: actions/stale@v10
+        with:
+          repo-token: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
+          days-before-issue-stale: ${{ inputs.days_before_issue_stale }}
+          days-before-issue-close: ${{ inputs.days_before_close }}
+          days-before-pr-stale: ${{ inputs.days_before_pr_stale }}
+          days-before-pr-close: ${{ inputs.days_before_close }}
+          stale-issue-label: 'stale'
+          stale-pr-label: 'stale'
+          exempt-issue-labels: 'pinned,security,in-progress,good first issue,help wanted'
+          exempt-pr-labels: 'pinned,security,in-progress,dependencies'
+          exempt-all-milestones: true
+          exempt-all-issue-assignees: false
+          exempt-all-pr-assignees: false
+          stale-issue-message: >-
+            This issue has been marked as stale due to 60 days of inactivity.
+            It will be closed in 14 days if no further activity occurs. Comment to keep it open.
+          stale-pr-message: >-
+            This pull request has been marked as stale due to 30 days of inactivity.
+            Rebase or comment within 14 days to keep it open.
+          close-issue-message: >-
+            Closing this issue due to inactivity. Feel free to reopen or start a new thread if it is still relevant.
+          close-pr-message: >-
+            Closing this pull request due to inactivity. Feel free to reopen it when ready for review.
+          operations-per-run: 40

@@ -1,0 +1,134 @@
+name: Reusable PR Labeler & Automation
+
+on:
+  workflow_call:
+    inputs:
+      use_labeler_config:
+        description: "Run actions/labeler using .github/labeler.yml from base branch"
+        required: false
+        default: true
+        type: boolean
+      configuration_path:
+        description: "Path to labeler configuration file"
+        required: false
+        default: ".github/labeler.yml"
+        type: string
+    secrets:
+      PAT_TOKEN:
+        description: "Optional org-wide PAT for elevated permissions (falls back to GITHUB_TOKEN)"
+        required: false
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  pr-automation:
+    name: Label PR by Paths, Size & Title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Apply path-based labels
+        if: ${{ inputs.use_labeler_config }}
+        uses: actions/labeler@v7
+        with:
+          repo-token: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
+          configuration-path: ${{ inputs.configuration_path }}
+          sync-labels: true
+          dot: true
+
+      - name: Apply PR size and conventional-title labels
+        uses: actions/github-script@v9
+        with:
+          github-token: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
+          script: |
+            const pr = context.payload.pull_request;
+            if (!pr) {
+              core.info('No pull_request payload found; skipping.');
+              return;
+            }
+
+            const { owner, repo } = context.repo;
+            const issue_number = pr.number;
+
+            // Fetch changed files via REST API (safe under pull_request_target — never executes PR code)
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner,
+              repo,
+              pull_number: issue_number,
+              per_page: 100,
+            });
+
+            const ignoredPatterns = [
+              /(^|\/)package-lock\.json$/i,
+              /(^|\/)pnpm-lock\.yaml$/i,
+              /(^|\/)yarn\.lock$/i,
+              /(^|\/)Cargo\.lock$/i,
+              /^data\/status\.json$/i,
+              /\.(png|jpe?g|gif|ico|webp|svg|woff2?)$/i,
+            ];
+
+            let changedLines = 0;
+            for (const f of files) {
+              if (ignoredPatterns.some((re) => re.test(f.filename))) continue;
+              changedLines += (f.additions || 0) + (f.deletions || 0);
+            }
+
+            let sizeLabel = 'size/XL';
+            if (changedLines <= 15) sizeLabel = 'size/XS';
+            else if (changedLines <= 100) sizeLabel = 'size/S';
+            else if (changedLines <= 400) sizeLabel = 'size/M';
+            else if (changedLines <= 1000) sizeLabel = 'size/L';
+
+            // Query existing repo labels so we only apply labels that exist on this repo
+            const repoLabels = await github.paginate(github.rest.issues.listLabelsForRepo, {
+              owner,
+              repo,
+              per_page: 100,
+            });
+            const availableLabels = new Set(repoLabels.map((l) => l.name));
+
+            const currentLabels = new Set((pr.labels || []).map((l) => l.name));
+            const sizeLabels = ['size/XS', 'size/S', 'size/M', 'size/L', 'size/XL'];
+
+            for (const existing of sizeLabels) {
+              if (existing !== sizeLabel && currentLabels.has(existing)) {
+                await github.rest.issues.removeLabel({ owner, repo, issue_number, name: existing }).catch(() => {});
+              }
+            }
+
+            const toAdd = new Set();
+            if (availableLabels.has(sizeLabel) && !currentLabels.has(sizeLabel)) {
+              toAdd.add(sizeLabel);
+            }
+
+            const title = String(pr.title || '').trim();
+            const titleRules = [
+              { re: /^feat(\([^)]+\))?!?:/i, label: 'enhancement' },
+              { re: /^fix(\([^)]+\))?!?:/i, label: 'bug' },
+              { re: /^docs(\([^)]+\))?!?:/i, label: 'documentation' },
+              { re: /^ci(\([^)]+\))?!?:/i, label: 'ci' },
+              { re: /^test(\([^)]+\))?!?:/i, label: 'tests' },
+              { re: /^refactor(\([^)]+\))?!?:/i, label: 'refactor' },
+              { re: /^(sec|security)(\([^)]+\))?!?:/i, label: 'security' },
+              { re: /^(chore|build)\(deps(-dev)?\)?!?:/i, label: 'dependencies' },
+            ];
+
+            for (const rule of titleRules) {
+              if (rule.re.test(title) && availableLabels.has(rule.label) && !currentLabels.has(rule.label)) {
+                toAdd.add(rule.label);
+              }
+            }
+
+            const author = String(pr.user?.login || '').toLowerCase();
+            if ((author === 'dependabot[bot]' || author === 'renovate[bot]') && availableLabels.has('dependencies') && !currentLabels.has('dependencies')) {
+              toAdd.add('dependencies');
+            }
+
+            if (toAdd.size > 0) {
+              const labels = [...toAdd];
+              await github.rest.issues.addLabels({ owner, repo, issue_number, labels });
+              core.info(`Added labels to PR #${issue_number} (${changedLines} counted lines): ${labels.join(', ')}`);
+            } else {
+              core.info(`PR #${issue_number} labels already up-to-date (${changedLines} counted lines, ${sizeLabel}).`);
+            }

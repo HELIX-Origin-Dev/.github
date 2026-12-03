@@ -27,9 +27,27 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Validate discussions/seed.json and seeder script syntax
+      - name: Validate discussions/seed.json, labels/labels.json, and script syntax
         run: |
           node --check scripts/seed-discussions.mjs
+          node --check scripts/sync-labels.mjs
+          node -e '
+            const fs = require("node:fs");
+            const labels = JSON.parse(fs.readFileSync("labels/labels.json", "utf8"));
+            if (!Array.isArray(labels) || labels.length === 0) {
+              throw new Error("labels/labels.json must be a non-empty array.");
+            }
+            const seenLabels = new Set();
+            for (const [i, lbl] of labels.entries()) {
+              if (typeof lbl.name !== "string" || !lbl.name.trim()) throw new Error(`Label ${i} missing name.`);
+              if (typeof lbl.color !== "string" || !/^[0-9a-fA-F]{6}$/.test(lbl.color)) throw new Error(`Label "${lbl.name}" invalid 6-char hex color "${lbl.color}".`);
+              if (typeof lbl.description !== "string" || !lbl.description.trim()) throw new Error(`Label "${lbl.name}" missing description.`);
+              const key = lbl.name.trim().toLowerCase();
+              if (seenLabels.has(key)) throw new Error(`Duplicate label: "${lbl.name}"`);
+              seenLabels.add(key);
+            }
+            console.log(`[PASS] Validated ${labels.length} canonical label definitions.`);
+          '
           node -e '
             const fs = require("node:fs");
             const data = JSON.parse(fs.readFileSync("discussions/seed.json", "utf8"));

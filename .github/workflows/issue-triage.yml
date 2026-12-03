@@ -1,0 +1,13 @@
+name: Issue Triage & Labeler
+
+on:
+  issues:
+    types: [opened, edited, labeled, reopened]
+
+permissions:
+  issues: write
+
+jobs:
+  issue-triage:
+    uses: ./.github/workflows/reusable-issue-triage.yml
+    secrets: inherit
