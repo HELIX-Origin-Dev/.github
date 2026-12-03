@@ -23,17 +23,15 @@
 
 Visit our primary hub at **[www.helix-origin.club](https://www.helix-origin.club/)** for live repository CI/CD health, latest releases, activity telemetry, and direct access to every documentation portal.
 
-## Portable Windows Toolchains
+## Windows Developer Toolchains
 
-Zero-admin **PowerShell 7.x** tooling for downloading, checksum-verifying, isolating (`data\`), configuring (modular per-tool `.ini` configs & profiles), updating, and cleanly uninstalling **pure portable `.zip`** Windows developer toolchains:
+Unified **PowerShell 7.x** tooling giving you complete control over Windows developer installations — official silent installers targeting your chosen directory, optional self-contained Portable mode (`data\`), universal uninstallation across every Windows source, and modular per-tool `.ini` configs & profiles:
 
 | Project | Scope | Highlights | Docs | Status / Release |
 |---|---|---|---|---|
-| **[portable-toolchain-manager](https://github.com/HELIX-Origin-Dev/portable-toolchain-manager)** | 38+ IDEs, SDKs, Compilers & CLIs | Unified flicker-free PowerShell 7 TUI & headless CLI (`--list`, `--search`, `--install`, `--update`, `--profiles`), strictly pure `.zip` only (zero SFX/installers), official HKCU registry keys only, and modular `config\toolchains\<id>.ini` + `profiles\<id>\*.ini`. | [Docs](https://portable-toolchain-manager.helix-origin.club/) | <a href="https://github.com/HELIX-Origin-Dev/portable-toolchain-manager/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/HELIX-Origin-Dev/portable-toolchain-manager/ci.yml?style=flat-square&amp;label=CI" alt="CI Status" height="20"></a> |
+| **[toolchain-manager](https://github.com/HELIX-Origin-Dev/toolchain-manager)** | 51+ IDEs, SDKs, Compilers, Databases & AI Runtimes | Flicker-free PowerShell 7 TUI & headless CLI (`--list`, `--search`, `--install`, `--update`, `--uninstall`, `--profiles`), official silent custom-dir installers + optional Portable mode (`M` toggle), Visual Studio `[Workloads]`, universal uninstaller & safe config migration. | [Docs](https://toolchain-manager.helix-origin.club/) | <a href="https://github.com/HELIX-Origin-Dev/toolchain-manager/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/HELIX-Origin-Dev/toolchain-manager/ci.yml?style=flat-square&amp;label=CI" alt="CI Status" height="20"></a> |
 
-> **Archived legacy single-toolchain repositories** (consolidated into **[portable-toolchain-manager](https://github.com/HELIX-Origin-Dev/portable-toolchain-manager)**): [portable-vscode-manager](https://github.com/HELIX-Origin-Dev/portable-vscode-manager), [portable-python-manager](https://github.com/HELIX-Origin-Dev/portable-python-manager), [portable-node-manager](https://github.com/HELIX-Origin-Dev/portable-node-manager), and [portable-dotnet-manager](https://github.com/HELIX-Origin-Dev/portable-dotnet-manager).
->
-> Looking for another pure-ZIP Windows toolchain, SDK, or per-tool profile? Suggest or upvote additions in the [HELIX Origin Discussions Hub](https://github.com/orgs/HELIX-Origin-Dev/discussions).
+> Looking for another Windows toolchain, IDE, SDK, database, or local AI runtime that supports silent custom-directory installation? Suggest or upvote additions in the [HELIX Origin Discussions Hub](https://github.com/orgs/HELIX-Origin-Dev/discussions).
 
 ## Ecosystem, Utilities & Portal
 
