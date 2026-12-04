@@ -10,8 +10,8 @@ on:
         type: boolean
     secrets:
       PAT_TOKEN:
-        description: "Optional org-wide PAT for elevated permissions (falls back to GITHUB_TOKEN)"
-        required: false
+        description: "Mandatory org-wide PAT for cross-repo issue triage automation"
+        required: true
 
 permissions:
   issues: write
@@ -22,10 +22,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Enforce mandatory PAT_TOKEN secret
+        env:
+          ORG_PAT: ${{ secrets.PAT_TOKEN }}
+        run: |
+          if [ -z "$ORG_PAT" ]; then
+            echo "::error::Missing required org-wide secret PAT_TOKEN for cross-repo issue triage."
+            exit 1
+          fi
+
       - name: Classify and triage issue
         uses: actions/github-script@v9
         with:
-          github-token: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
+          github-token: ${{ secrets.PAT_TOKEN }}
           script: |
             const issue = context.payload.issue;
             if (!issue || issue.pull_request) {

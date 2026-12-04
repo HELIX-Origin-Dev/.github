@@ -15,8 +15,8 @@ on:
         type: string
     secrets:
       PAT_TOKEN:
-        description: "Optional org-wide PAT for elevated permissions (falls back to GITHUB_TOKEN)"
-        required: false
+        description: "Mandatory org-wide PAT for cross-repo PR automation"
+        required: true
 
 permissions:
   contents: read
@@ -28,11 +28,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Enforce mandatory PAT_TOKEN secret
+        env:
+          ORG_PAT: ${{ secrets.PAT_TOKEN }}
+        run: |
+          if [ -z "$ORG_PAT" ]; then
+            echo "::error::Missing required org-wide secret PAT_TOKEN for cross-repo PR automation."
+            exit 1
+          fi
+
       - name: Apply path-based labels
         if: ${{ inputs.use_labeler_config }}
         uses: actions/labeler@v7
         with:
-          repo-token: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
+          repo-token: ${{ secrets.PAT_TOKEN }}
           configuration-path: ${{ inputs.configuration_path }}
           sync-labels: true
           dot: true
@@ -40,7 +49,7 @@ jobs:
       - name: Apply PR size and conventional-title labels
         uses: actions/github-script@v9
         with:
-          github-token: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
+          github-token: ${{ secrets.PAT_TOKEN }}
           script: |
             const pr = context.payload.pull_request;
             if (!pr) {
@@ -51,7 +60,7 @@ jobs:
             const { owner, repo } = context.repo;
             const issue_number = pr.number;
 
-            // Fetch changed files via REST API (safe under pull_request_target — never executes PR code)
+            // Fetch changed files via REST API without checking out untrusted PR code
             const files = await github.paginate(github.rest.pulls.listFiles, {
               owner,
               repo,

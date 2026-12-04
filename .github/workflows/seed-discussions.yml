@@ -35,9 +35,18 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Enforce mandatory PAT_TOKEN secret
+        env:
+          ORG_PAT: ${{ secrets.PAT_TOKEN }}
+        run: |
+          if [ -z "$ORG_PAT" ]; then
+            echo "::error::Missing required org-wide secret PAT_TOKEN; GITHUB_TOKEN cannot manage discussions across repositories."
+            exit 1
+          fi
+
       - name: Sync discussions from discussions/seed.json
         env:
-          GITHUB_TOKEN: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PAT_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run }}
           DEDUPLICATE: ${{ inputs.deduplicate }}
         run: node scripts/seed-discussions.mjs
