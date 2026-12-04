@@ -27,20 +27,20 @@ Visit our primary hub at **[www.helix-origin.club](https://www.helix-origin.club
 
 Unified **PowerShell 7.x** tooling giving you complete control over Windows developer installations — official silent installers targeting your chosen directory, optional self-contained Portable mode (`data\`), universal uninstallation across every Windows source, and modular per-tool `.ini` configs & profiles:
 
-| Project | Scope | Highlights | Docs | Status / Release |
-|---|---|---|---|---|
-| **[toolchain-manager](https://github.com/HELIX-Origin-Dev/toolchain-manager)** | 51+ IDEs, SDKs, Compilers, Databases & AI Runtimes | Flicker-free PowerShell 7 TUI & headless CLI (`--list`, `--search`, `--install`, `--update`, `--uninstall`, `--profiles`), official silent custom-dir installers + optional Portable mode (`M` toggle), Visual Studio `[Workloads]`, universal uninstaller & safe config migration. | [Docs](https://toolchain-manager.helix-origin.club/) | <a href="https://github.com/HELIX-Origin-Dev/toolchain-manager/releases"><img src="https://img.shields.io/github/v/release/HELIX-Origin-Dev/toolchain-manager?style=flat-square&amp;color=06b6d4" alt="Release" height="20"></a> <a href="https://github.com/HELIX-Origin-Dev/toolchain-manager/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/HELIX-Origin-Dev/toolchain-manager/ci.yml?style=flat-square&amp;label=CI" alt="CI Status" height="20"></a> |
+| Project | Scope | Highlights |
+|---|---|---|
+| **[toolchain-manager](https://github.com/HELIX-Origin-Dev/toolchain-manager)** | 51+ IDEs, SDKs, Compilers, Databases & AI Runtimes | Flicker-free PowerShell 7 TUI & headless CLI (`--list`, `--search`, `--install`, `--update`, `--uninstall`, `--profiles`), official silent custom-dir installers + optional Portable mode (`M` toggle), Visual Studio `[Workloads]`, universal uninstaller & safe config migration. |
 
 > Looking for another Windows toolchain, IDE, SDK, database, or local AI runtime that supports silent custom-directory installation? Suggest or upvote additions in the [HELIX Origin Discussions Hub](https://github.com/orgs/HELIX-Origin-Dev/discussions).
 
 ## Ecosystem, Utilities & Portal
 
-| Project | Category | Description | Docs | Latest Release |
-|---|---|---|---|---|
-| **[agents-ecosystem](https://github.com/HELIX-Origin-Dev/agents-ecosystem)** | AI Agent Infrastructure | Source-of-truth rules, skills (GitHub Pages, mdBook, hub, org profile & release standards), subagents, commands & plugins synced across 6 coding agents via native PowerShell 7 & Bash installers. | [Docs](https://agents-ecosystem.helix-origin.club/) | <a href="https://github.com/HELIX-Origin-Dev/agents-ecosystem/releases"><img src="https://img.shields.io/github/v/release/HELIX-Origin-Dev/agents-ecosystem?style=flat-square&amp;color=06b6d4" alt="Release" height="20"></a> |
-| **[windows-utilities-menu](https://github.com/HELIX-Origin-Dev/windows-utilities-menu)** | Windows System Utilities | Portable PowerShell 7.x & Batch Windows 11 system management CLI and compact TUI with 67 native utilities across 9 categories, live search, `--dry-run` previews & pluggable modules. | [Docs](https://windows-utilities-menu.helix-origin.club/) | <a href="https://github.com/HELIX-Origin-Dev/windows-utilities-menu/releases"><img src="https://img.shields.io/github/v/release/HELIX-Origin-Dev/windows-utilities-menu?style=flat-square&amp;color=06b6d4" alt="Release" height="20"></a> |
-| **[cfa-manager](https://github.com/HELIX-Origin-Dev/cfa-manager)** | Windows Defender CFA | Portable PowerShell 7.x TUI and CLI for Windows Defender Controlled Folder Access, with signed-executable scanning, JSON backups, import diffs, policy reporting, and scheduled scans. | [Docs](https://github.com/HELIX-Origin-Dev/cfa-manager/tree/main/docs) | <a href="https://github.com/HELIX-Origin-Dev/cfa-manager/releases"><img src="https://img.shields.io/github/v/release/HELIX-Origin-Dev/cfa-manager?style=flat-square&amp;color=06b6d4" alt="Release" height="20"></a> <a href="https://github.com/HELIX-Origin-Dev/cfa-manager/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/HELIX-Origin-Dev/cfa-manager/ci.yml?style=flat-square&amp;label=CI" alt="CI Status" height="20"></a> |
-| **[HELIX-Origin-Dev.github.io](https://github.com/HELIX-Origin-Dev/HELIX-Origin-Dev.github.io)** | Organization Portal | Official HELIX Origin portal, live CI/CD status matrix, release changelog feed & documentation hub on GitHub Pages. | [Portal](https://www.helix-origin.club/) | <a href="https://www.helix-origin.club/#status"><img src="https://img.shields.io/badge/Status-Live-10b981?style=flat-square" alt="Live" height="20"></a> |
+| Project | Category | Description |
+|---|---|---|
+| **[agents-ecosystem](https://github.com/HELIX-Origin-Dev/agents-ecosystem)** | AI Agent Infrastructure | Source-of-truth rules, skills (GitHub Pages, mdBook, hub, org profile & release standards), subagents, commands & plugins synced across 6 coding agents via native PowerShell 7 & Bash installers. |
+| **[windows-utilities-menu](https://github.com/HELIX-Origin-Dev/windows-utilities-menu)** | Windows System Utilities | Portable PowerShell 7.x & Batch Windows 11 system management CLI and compact TUI with 67 native utilities across 9 categories, live search, `--dry-run` previews & pluggable modules. |
+| **[cfa-manager](https://github.com/HELIX-Origin-Dev/cfa-manager)** | Windows Defender CFA | Portable PowerShell 7.x TUI and CLI for Windows Defender Controlled Folder Access, with signed-executable scanning, JSON backups, import diffs, policy reporting, and scheduled scans. |
+| **[HELIX-Origin-Dev.github.io](https://github.com/HELIX-Origin-Dev/HELIX-Origin-Dev.github.io)** | Organization Portal | Official HELIX Origin portal, live CI/CD status matrix, release changelog feed & documentation hub on GitHub Pages. |
 
 ## Engineering Principles
 
