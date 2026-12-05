@@ -40,6 +40,7 @@ Unified **PowerShell 7.x** tooling giving you complete control over Windows deve
 | **[Agents Ecosystem](https://github.com/HELIX-Origin-Dev/agents-ecosystem)** | AI Agent Infrastructure | Source-of-truth rules, skills (GitHub Pages, mdBook, hub, org profile & release standards), subagents, commands & plugins synced across 6 coding agents via native PowerShell 7 & Bash installers. |
 | **[Windows Utilities Menu](https://github.com/HELIX-Origin-Dev/windows-utilities-menu)** | Windows System Utilities | Portable PowerShell 7.x & Batch Windows 11 system management CLI and compact TUI with 67 native utilities across 9 categories, live search, `--dry-run` previews & pluggable modules. |
 | **[CFA Manager](https://github.com/HELIX-Origin-Dev/cfa-manager)** | Windows Defender CFA | Portable PowerShell 7.x TUI and CLI for Windows Defender Controlled Folder Access, with signed-executable scanning, JSON backups, import diffs, policy reporting, and scheduled scans. |
+| **[Windows Junction Manager](https://github.com/HELIX-Origin-Dev/windows-junction-manager)** | Windows Junction Management | Portable PowerShell 7.x TUI and CLI for Windows 11 junction management: inspect, create, retarget, repair, back up, and safely clean directory junctions. |
 
 ## Engineering Principles
 
