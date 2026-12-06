@@ -1,8 +1,10 @@
 <div align="center">
 
+<!--
 <a href="https://www.helix-origin.club/">
   <img src="https://www.helix-origin.club/assets/img/social-preview.png" alt="HELIX Origin — Organization Portal &amp; Live Status Hub" width="760">
 </a>
+-->
 
 <br>
 
@@ -21,6 +23,7 @@
 
 **HELIX Origin** builds Windows developer toolchain management, cross-agent AI workflow infrastructure, and native system utilities designed for zero-bloat reliability. Every flagship project emphasizes clean isolation, reproducible builds, automated CI verification, and clear documentation.
 
+<!--
 Visit our primary hub at **[www.helix-origin.club](https://www.helix-origin.club/)** for live repository CI/CD health, latest releases, activity telemetry, and direct access to every documentation portal.
 
 ## Windows Developer Toolchains
@@ -42,6 +45,8 @@ Unified **PowerShell 7.x** tooling giving you complete control over Windows deve
 | **[CFA Manager](https://github.com/HELIX-Origin-Dev/cfa-manager)** | Windows Defender CFA | Portable PowerShell 7.x TUI and CLI for Windows Defender Controlled Folder Access, with signed-executable scanning, JSON backups, import diffs, policy reporting, and scheduled scans. |
 | **[Windows Junction Manager](https://github.com/HELIX-Origin-Dev/windows-junction-manager)** | Windows Junction Management | Portable PowerShell 7.x TUI and CLI for Windows 11 junction management: inspect, create, retarget, repair, back up, and safely clean directory junctions. |
 
+-->
+
 ## Engineering Principles
 
 - **Clean, Reversible Installations**: Windows toolchains support official silent custom-directory installers and optional self-contained Portable mode (`data\` + `HKCU` boundaries) with universal discovery and clean uninstallation.
@@ -51,8 +56,8 @@ Unified **PowerShell 7.x** tooling giving you complete control over Windows deve
 
 ## Community & Resources
 
+<!-- - **Portal & Live Status**: [www.helix-origin.club](https://www.helix-origin.club/) -->
 - **Discussions Hub**: [HELIX Origin Discussions](https://github.com/orgs/HELIX-Origin-Dev/discussions) — central Q&A, ideas, announcements, and community hub for all projects.
-- **Portal & Live Status**: [www.helix-origin.club](https://www.helix-origin.club/)
 - **Contributing**: See [CONTRIBUTING.md](../CONTRIBUTING.md) before opening a pull request.
 - **Security**: Report vulnerabilities privately per [SECURITY.md](../SECURITY.md) — never open a public issue for security reports.
 - **Support**: Review [SUPPORT.md](../SUPPORT.md) and each project's documentation portal for troubleshooting and issue guidelines.
