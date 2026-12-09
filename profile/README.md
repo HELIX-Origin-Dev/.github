@@ -1,6 +1,14 @@
-![HELIX Origin](../branding/banners/github-profile-banner-1280x320.png)
+<p align="center">
+  <img src="../branding/banners/github-profile-banner-1280x320.png" alt="HELIX Origin" width="100%" />
+</p>
 
 # HELIX Origin
+
+<p>
+  <a href="https://www.helix-origin.club/"><img src="https://img.shields.io/badge/Portal-www.helix--origin.club-f43f5e?style=flat-square&amp;labelColor=090b12" alt="HELIX Origin Portal" height="22" /></a>
+  <a href="https://health.helix-origin.club/"><img src="https://img.shields.io/badge/Status-health.helix--origin.club-38bdf8?style=flat-square&amp;labelColor=090b12" alt="Domain Health" height="22" /></a>
+  <a href="https://github.com/HELIX-Origin-Dev/.github/discussions"><img src="https://img.shields.io/badge/Community-Discussions-818cf8?style=flat-square&amp;labelColor=090b12" alt="Discussions" height="22" /></a>
+</p>
 
 **HELIX Origin** builds clean, open-source desktop, mobile, and Windows terminal applications focused on usability, privacy, and modern OS security standards.
 
@@ -15,6 +23,14 @@ A clean, account-free game storefront, multi-host download manager, game library
 - **Platforms:** Windows (signed NSIS Setup & Portable), macOS (DMG & ZIP), Linux (AppImage & DEB), Android 11–16+ (Capacitor Companion APK)
 - **Highlights:** Live catalog browsing across 24,200+ titles, automated `/go/` transfer resolver, Two-Tier Download Engine (native streaming + AdShield Safe Download View), built-in AdShield, SFW Cover Blur, save backup/restore, and Android Scoped Storage compliance.
 - **Links:** [Repository](https://github.com/HELIX-Origin-Dev/lewdzone-launcher) · [Docs](https://lewdzone-launcher.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/lewdzone-launcher/releases) · [Roadmap](https://github.com/HELIX-Origin-Dev/lewdzone-launcher/blob/main/ROADMAP.md) · [Brand Kit](https://github.com/HELIX-Origin-Dev/lewdzone-launcher/blob/main/.github/branding/README.md)
+
+### [NH Reader](https://github.com/HELIX-Origin-Dev/nh-reader)
+
+A clean desktop doujin reader, hard-filtering catalog browser, Personal API Key account sync, and offline `.cbz` library for **nhentai.net** (`API v2`).
+
+- **Platforms:** Windows (signed NSIS Setup & Portable), macOS (DMG & ZIP), Linux (AppImage & DEB)
+- **Highlights:** Two-layer true hard-hide filtering & Named Filter Profiles, built-in AdShield (`/api/v2/zones*` & adult popunders), multi-mode Reader (`Single`, `Double Spread`, `Webtoon`), direct offline `.cbz` streaming without extraction, drag-and-drop Collections with JSON backup, managed Queue Drawer with throttling/auto-retry, and hand-rolled i18n across all 12 `nhentai.net` locales.
+- **Links:** [Repository](https://github.com/HELIX-Origin-Dev/nh-reader) · [Docs](https://nh-reader.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/nh-reader/releases) · [Roadmap](https://github.com/HELIX-Origin-Dev/nh-reader/blob/main/ROADMAP.md) · [Brand Kit](https://github.com/HELIX-Origin-Dev/nh-reader/blob/main/.github/branding/README.md)
 
 ### [Windows CFA Manager](https://github.com/HELIX-Origin-Dev/windows-cfa-manager)
 
