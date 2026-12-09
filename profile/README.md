@@ -1,3 +1,5 @@
+![HELIX Origin](../branding/banners/github-profile-banner-1280x320.png)
+
 # HELIX Origin
 
 **HELIX Origin** builds clean, open-source, cross-platform desktop and mobile applications focused on usability, privacy, and modern OS security standards.
@@ -21,6 +23,7 @@ A clean, account-free game storefront, multi-host download manager, game library
 | --- | --- |
 | **Organization Portal** | [www.helix-origin.club](https://www.helix-origin.club/) |
 | **Domain Health & Status** | [health.helix-origin.club](https://health.helix-origin.club/) |
+| **Brand Asset Kit** | [branding/README.md](../branding/README.md) |
 | **Source Repository** | [HELIX-Origin-Dev/lewdzone-launcher](https://github.com/HELIX-Origin-Dev/lewdzone-launcher) |
 | **Documentation (mdBook)** | [lewdzone-launcher.helix-origin.club](https://lewdzone-launcher.helix-origin.club/) |
 | **Latest Releases** | [GitHub Releases](https://github.com/HELIX-Origin-Dev/lewdzone-launcher/releases) |
