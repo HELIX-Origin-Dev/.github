@@ -19,6 +19,8 @@ A clean, account-free game storefront, multi-host download manager, game library
 
 | Resource | Link |
 | --- | --- |
+| **Organization Portal** | [www.helix-origin.club](https://www.helix-origin.club/) |
+| **Domain Health & Status** | [health.helix-origin.club](https://health.helix-origin.club/) |
 | **Source Repository** | [HELIX-Origin-Dev/lewdzone-launcher](https://github.com/HELIX-Origin-Dev/lewdzone-launcher) |
 | **Documentation (mdBook)** | [lewdzone-launcher.helix-origin.club](https://lewdzone-launcher.helix-origin.club/) |
 | **Latest Releases** | [GitHub Releases](https://github.com/HELIX-Origin-Dev/lewdzone-launcher/releases) |

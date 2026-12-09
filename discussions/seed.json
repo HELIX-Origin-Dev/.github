@@ -1,0 +1,11 @@
+{
+  "repository": "HELIX-Origin-Dev/.github",
+  "discussions": [
+    {
+      "category": "General",
+      "title": "HELIX Origin Community Portal",
+      "pinned": true,
+      "body": "# Welcome to the HELIX Origin Community\n\nThis is the unified community discussion thread for **[HELIX Origin](https://www.helix-origin.club/)**, linked live to our organization portal via **Giscus**.\n\n## Active Flagship Project\n\n- **[LewdZone Launcher](https://github.com/HELIX-Origin-Dev/lewdzone-launcher)** — Clean, account-free cross-platform desktop storefront, multi-host download manager, game library, and Android companion ([Documentation](https://lewdzone-launcher.helix-origin.club/) | [Releases](https://github.com/HELIX-Origin-Dev/lewdzone-launcher/releases))\n\n## What to Post Here\n\n- General questions, feedback, and ideas for **HELIX Origin**\n- Feature suggestions and cross-platform feedback (**Windows**, **macOS**, **Linux**, **Android**)\n- Community tips, setups, and release impressions\n\n> For project-specific bug reports or feature tracking, please open an issue in the corresponding repository. For security reports, use GitHub's Private Vulnerability Reporting.\n"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+name: Seed / Reset Org Discussions
+
+on:
+  workflow_dispatch:
+    inputs:
+      delete_existing_discussions:
+        description: "Delete ALL existing org discussions before reseeding"
+        type: boolean
+        required: true
+        default: false
+      confirm_delete:
+        description: "Type DELETE to confirm wiping existing discussions (required if delete_existing_discussions is checked)"
+        type: string
+        required: false
+        default: ""
+      update_existing:
+        description: "Update body of matching seeded discussion threads when not wiping"
+        type: boolean
+        required: true
+        default: true
+      dry_run:
+        description: "Preview actions without creating or deleting any discussions"
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+  discussions: write
+
+concurrency:
+  group: seed-discussions
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    name: Seed Org Discussions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Reseed GitHub Discussions
+        env:
+          PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+          GH_TOKEN: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
+          DELETE_EXISTING: ${{ inputs.delete_existing_discussions }}
+          CONFIRM_DELETE: ${{ inputs.confirm_delete }}
+          UPDATE_EXISTING: ${{ inputs.update_existing }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: node scripts/seed-discussions.mjs
