@@ -5,9 +5,9 @@
 # HELIX Origin
 
 <p>
-  <a href="https://www.helix-origin.club/"><img src="https://img.shields.io/badge/Portal-www.helix--origin.club-f43f5e?style=flat-square&amp;labelColor=090b12" alt="HELIX Origin Portal" height="22" /></a>
-  <a href="https://health.helix-origin.club/"><img src="https://img.shields.io/badge/Status-health.helix--origin.club-38bdf8?style=flat-square&amp;labelColor=090b12" alt="Domain Health" height="22" /></a>
-  <a href="https://github.com/HELIX-Origin-Dev/.github/discussions"><img src="https://img.shields.io/badge/Community-Discussions-818cf8?style=flat-square&amp;labelColor=090b12" alt="Discussions" height="22" /></a>
+  <a href="https://www.helix-origin.club/"><img src="https://img.shields.io/badge/Portal-www.helix--origin.club-f43f5e?style=plastic&amp;labelColor=090b12" alt="HELIX Origin Portal" height="22" /></a>
+  <a href="https://health.helix-origin.club/"><img src="https://img.shields.io/badge/Status-health.helix--origin.club-38bdf8?style=plastic&amp;labelColor=090b12" alt="Domain Health" height="22" /></a>
+  <a href="https://github.com/HELIX-Origin-Dev/.github/discussions"><img src="https://img.shields.io/badge/Community-Discussions-818cf8?style=plastic&amp;labelColor=090b12" alt="Discussions" height="22" /></a>
 </p>
 
 **HELIX Origin** builds clean, open-source desktop, mobile, and Windows terminal applications focused on usability, privacy, and modern OS security standards.
