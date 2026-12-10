@@ -48,6 +48,14 @@ A compact **PowerShell 5.1 & 7+ TUI and CLI** for managing every feature of the 
 - **Highlights:** Full support for File Symlinks, Directory Symlinks (`/D`), Directory Junctions (`/J`), and File Hardlinks (`/H`), Admin + Windows Developer Mode detection, pre-flight NTFS/volume validation with live command previews, target-preserving safe unlinking (`RemoveDirectoryW`), broken-link auditing & rollback-safe retargeting, and JSON manifest export/restore.
 - **Links:** [Repository](https://github.com/HELIX-Origin-Dev/windows-mklink-tui) · [Docs](https://windows-mklink-tui.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/windows-mklink-tui/releases) · [Roadmap](https://github.com/HELIX-Origin-Dev/windows-mklink-tui/blob/main/ROADMAP.md) · [Brand Kit](https://github.com/HELIX-Origin-Dev/windows-mklink-tui/blob/main/.github/branding/README.md)
 
+### [HELIX Standards](https://github.com/HELIX-Origin-Dev/helix-standards)
+
+Official **HELIX Origin** Antigravity plugin bundling always-on global engineering rules, per-OS security compliance baselines, Git/GitHub CLI guardrails, operational skills, and configurable cross-OS installers.
+
+- **Platforms:** Windows, macOS & Linux (Antigravity Global Plugin Bundle)
+- **Highlights:** Always-on `rules/helix-standards.md`, 6 on-demand skills (`git-gh-ops`, `helix-platform`, `release`, `release-notes`, `research`, `verify`), configurable copy & junction/symlink installers (`install.ps1`, `install.bat`, `install.sh`), and CI manifest/path hygiene validation.
+- **Links:** [Repository](https://github.com/HELIX-Origin-Dev/helix-standards) · [Docs](https://helix-standards.helix-origin.club/) · [Roadmap](https://github.com/HELIX-Origin-Dev/helix-standards/blob/main/ROADMAP.md) · [Brand Kit](https://github.com/HELIX-Origin-Dev/helix-standards/blob/main/.github/branding/README.md)
+
 ---
 
 ## Organization Resources
