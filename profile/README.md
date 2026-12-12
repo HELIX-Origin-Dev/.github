@@ -16,28 +16,29 @@
 
 ## Flagship Applications
 
-| Application | Platforms | Highlights | Links |
-| --- | --- | --- | --- |
-| **[LZ Launcher](https://github.com/HELIX-Origin-Dev/lz-launcher)**<br />Account-free game storefront & library powered by [LewdZone.com](https://lewdzone.com/) | Windows (signed NSIS & Portable), macOS (DMG & ZIP), Linux (AppImage & DEB) | 24,200+ catalog titles, automated `/go/` transfer resolver, Two-Tier Download Engine (native streaming + AdShield Safe Download View), SFW Cover Blur, save backup/restore, and 1-click ADB sideloading for Android games. | [Repo](https://github.com/HELIX-Origin-Dev/lz-launcher) · [Docs](https://lz-launcher.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/lz-launcher/releases) · [Roadmap](https://github.com/HELIX-Origin-Dev/lz-launcher/blob/main/ROADMAP.md) · [Brand Kit](https://github.com/HELIX-Origin-Dev/lz-launcher/blob/main/.github/branding/README.md) |
-| **[NH Reader](https://github.com/HELIX-Origin-Dev/nh-reader)**<br />Desktop doujin reader & offline `.cbz` library for **nhentai.net** (`API v2`) | Windows (signed NSIS & Portable), macOS (DMG & ZIP), Linux (AppImage & DEB) | Two-layer hard-hide filtering & Named Filter Profiles, built-in AdShield (`/api/v2/zones*` & popunders), multi-mode Reader (`Single`, `Double Spread`, `Webtoon`), direct `.cbz` streaming, drag-and-drop Collections, Queue Drawer, and 12 locales. | [Repo](https://github.com/HELIX-Origin-Dev/nh-reader) · [Docs](https://nh-reader.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/nh-reader/releases) · [Roadmap](https://github.com/HELIX-Origin-Dev/nh-reader/blob/main/ROADMAP.md) · [Brand Kit](https://github.com/HELIX-Origin-Dev/nh-reader/blob/main/.github/branding/README.md) |
-| **[R34V Player](https://github.com/HELIX-Origin-Dev/r34v-player)**<br />Desktop & Android video client and offline `.mp4` library for **rule34video.com** | Windows (signed NSIS & Portable), macOS (DMG & ZIP), Linux (AppImage & DEB), Android 8+ (Capacitor APK) | Built-in AdShield & VAST/popunder blocking, progressive `r34v-media://` stream proxy with HTTP `Range` recovery, non-blocking `worker_threads` engine, `360p`–`2160p` playback, timeline scrub previews, A-B loop, Theater & Fullscreen modes, two-layer hard filters + account sync, and Privacy Suite (SFW blur, Boss Key, PBKDF2 PIN). | [Repo](https://github.com/HELIX-Origin-Dev/r34v-player) · [Docs](https://r34v-player.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/r34v-player/releases) · [Roadmap](https://github.com/HELIX-Origin-Dev/r34v-player/blob/main/ROADMAP.md) · [Brand Kit](https://github.com/HELIX-Origin-Dev/r34v-player/blob/main/.github/branding/README.md) |
+| Project | Platforms | Links |
+|---|---|---|
+| **[LZ Launcher](https://github.com/HELIX-Origin-Dev/lz-launcher)** — Game storefront & library for LewdZone.com | Windows · macOS · Linux | [Repo](https://github.com/HELIX-Origin-Dev/lz-launcher) · [Docs](https://lz-launcher.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/lz-launcher/releases) |
+| **[NH Reader](https://github.com/HELIX-Origin-Dev/nh-reader)** — Doujin reader & offline `.cbz` library for nhentai.net | Windows · macOS · Linux | [Repo](https://github.com/HELIX-Origin-Dev/nh-reader) · [Docs](https://nh-reader.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/nh-reader/releases) |
+| **[R34V Player](https://github.com/HELIX-Origin-Dev/r34v-player)** — Video client & offline `.mp4` library for rule34video.com | Windows · macOS · Linux · Android | [Repo](https://github.com/HELIX-Origin-Dev/r34v-player) · [Docs](https://r34v-player.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/r34v-player/releases) |
 
 ---
 
 ## Tools, Utilities & Standards
 
-| Project | Platforms | Highlights | Links |
-| --- | --- | --- | --- |
-| **[Windows CFA Manager](https://github.com/HELIX-Origin-Dev/windows-cfa-manager)**<br />Windows Defender Controlled Folder Access TUI & CLI | Windows 10 (1709+) & Windows 11 (PowerShell 5.1 & 7+) | Multi-layer `SafetyScanner` (blocks 40+ LOLBins/script hosts, invalid PEs, volatile/UNC/removable paths, tampered signatures), optional `MpCmdRun.exe` scan, Event `1123`/`1124` recovery, bulk audit/cleanup, and JSON rollback snapshots. | [Repo](https://github.com/HELIX-Origin-Dev/windows-cfa-manager) · [Docs](https://windows-cfa-manager.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/windows-cfa-manager/releases) · [Roadmap](https://github.com/HELIX-Origin-Dev/windows-cfa-manager/blob/main/ROADMAP.md) · [Brand Kit](https://github.com/HELIX-Origin-Dev/windows-cfa-manager/blob/main/.github/branding/README.md) |
-| **[Windows MKLink TUI](https://github.com/HELIX-Origin-Dev/windows-mklink-tui)**<br />Safe Windows `mklink` symlink, junction & hardlink manager | Windows 10 & Windows 11 (PowerShell 5.1 & 7+) | Full File Symlink, Directory Symlink (`/D`), Junction (`/J`), and Hardlink (`/H`) management, Admin & Developer Mode detection, pre-flight NTFS validation, target-preserving `RemoveDirectoryW` unlinking, and JSON manifests. | [Repo](https://github.com/HELIX-Origin-Dev/windows-mklink-tui) · [Docs](https://windows-mklink-tui.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/windows-mklink-tui/releases) · [Roadmap](https://github.com/HELIX-Origin-Dev/windows-mklink-tui/blob/main/ROADMAP.md) · [Brand Kit](https://github.com/HELIX-Origin-Dev/windows-mklink-tui/blob/main/.github/branding/README.md) |
-| **[HELIX Standards](https://github.com/HELIX-Origin-Dev/helix-standards)**<br />Official Antigravity plugin & engineering guardrails bundle | Windows, macOS & Linux (Antigravity Plugin) | Always-on `rules/helix-standards.md`, 6 operational skills (`git-gh-ops`, `helix-platform`, `release`, `release-notes`, `research`, `verify`), configurable copy & junction/symlink installers, and CI hygiene checks. | [Repo](https://github.com/HELIX-Origin-Dev/helix-standards) · [Docs](https://helix-standards.helix-origin.club/) · [Roadmap](https://github.com/HELIX-Origin-Dev/helix-standards/blob/main/ROADMAP.md) · [Brand Kit](https://github.com/HELIX-Origin-Dev/helix-standards/blob/main/.github/branding/README.md) |
+| Project | Platforms | Links |
+|---|---|---|
+| **[Windows Utility Manager](https://github.com/HELIX-Origin-Dev/windows-utility-manager)** — Native Windows admin tools catalog (213 tools), TUI & CLI | Windows (PowerShell 5.1 & 7+) | [Repo](https://github.com/HELIX-Origin-Dev/windows-utility-manager) · [Docs](https://windows-utility-manager.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/windows-utility-manager/releases) |
+| **[Windows CFA Manager](https://github.com/HELIX-Origin-Dev/windows-cfa-manager)** — Windows Defender CFA manager TUI & CLI | Windows (PowerShell 5.1 & 7+) | [Repo](https://github.com/HELIX-Origin-Dev/windows-cfa-manager) · [Docs](https://windows-cfa-manager.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/windows-cfa-manager/releases) |
+| **[Windows MKLink TUI](https://github.com/HELIX-Origin-Dev/windows-mklink-tui)** — Safe `mklink` manager TUI & CLI | Windows (PowerShell 5.1 & 7+) | [Repo](https://github.com/HELIX-Origin-Dev/windows-mklink-tui) · [Docs](https://windows-mklink-tui.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/windows-mklink-tui/releases) |
+| **[HELIX Standards](https://github.com/HELIX-Origin-Dev/helix-standards)** — Standards for all major coding agents, with TUI browser | Windows · macOS · Linux | [Repo](https://github.com/HELIX-Origin-Dev/helix-standards) · [Docs](https://helix-standards.helix-origin.club/) |
 
 ---
 
 ## Organization Resources
 
 | Resource | Link |
-| --- | --- |
+|---|---|
 | **Organization Portal** | [www.helix-origin.club](https://www.helix-origin.club/) |
 | **System Status & Live CI** | [www.helix-origin.club/status](https://www.helix-origin.club/status/) |
 | **Domain Edge Health Worker** | [health.helix-origin.club](https://health.helix-origin.club/) |
