@@ -5,10 +5,10 @@ name: Seed Org Discussions
 # missing. This workflow NEVER deletes — the separate reset-discussions
 # workflow owns the destructive full reset. Seed set matches the org's
 # actual GitHub categories (Announcements, General, Ideas, Polls, Q&A,
-# Show and tell): the single Q&A purpose thread, the General guestbook thread,
-# Ideas/Polls/Show-and-tell starter threads, and the three standing
-# Announcements purpose threads (Releases, Docs, General) that receive
-# announcement comments from the hub announcer.
+# Show and tell): one seeded "Instructions" explainer thread per
+# category (read-only, pinned) plus dedicated discussion threads for
+# Q&A/General, and the three standing Announcements purpose threads
+# (Releases, Docs, General) that receive announcer comments.
 on:
   workflow_dispatch:
     inputs:

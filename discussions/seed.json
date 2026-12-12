@@ -3,33 +3,33 @@
   "discussions": [
     {
       "category": "Q&A",
-      "title": "Q&A",
+      "title": "Instructions",
       "pinned": true,
-      "body": "# Q&A\n\nQuestions about HELIX Origin projects go here — setup help, troubleshooting, and how-to questions for any project. Please name the project in your comment so maintainers can route it.\n\nFor bugs and feature requests, please open an issue in the project repository instead.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+      "body": "# Instructions\n\nQuestions about HELIX Origin projects go here — setup help, troubleshooting, and how-to questions for any project. Please name the project in your comment so maintainers can route it.\n\nFor bugs and feature requests, please open an issue in the project repository instead.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
     },
     {
       "category": "General",
-      "title": "Guestbook & Comments",
+      "title": "Instructions",
       "pinned": true,
-      "body": "# Guestbook & Comments\n\nGeneral HELIX Origin community discussion — introductions, feedback, and anything that does not fit Q&A, Ideas, Polls, or Show and tell.\n\nProject-specific questions belong in the project Q&A threads; product releases are announced in Announcements.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+      "body": "# Instructions\n\nGeneral HELIX Origin community discussion — introductions, feedback, and anything that does not fit Q&A, Ideas, Polls, or Show and tell.\n\nProject-specific questions belong in the project Q&A threads; product releases are announced in Announcements.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
     },
     {
       "category": "Ideas",
-      "title": "Ideas & Suggestions",
+      "title": "Instructions",
       "pinned": true,
-      "body": "# Ideas & Suggestions\n\nSuggestions for HELIX Origin projects and the portal go here — new features, improvements, and wild ideas welcome.\n\nConcrete bugs and scoped feature requests for a specific project still belong in that repository's issue tracker.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+      "body": "# Instructions\n\nSuggestions for HELIX Origin projects and the portal go here — new features, improvements, and wild ideas welcome.\n\nConcrete bugs and scoped feature requests for a specific project still belong in that repository's issue tracker.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
     },
     {
       "category": "Polls",
-      "title": "Community Polls",
+      "title": "Instructions",
       "pinned": true,
-      "body": "# Community Polls\n\nCommunity polls run here. Maintainers post polls about project directions, features, and priorities — cast your vote and join the discussion.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+      "body": "# Instructions\n\nCommunity polls run here. Maintainers post polls about project directions, features, and priorities — cast your vote and join the discussion.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
     },
     {
       "category": "Show and tell",
-      "title": "Show and tell",
+      "title": "Instructions",
       "pinned": true,
-      "body": "# Show and tell\n\nShow off what you have built, themed, or automated with HELIX Origin tools — setups, libraries, screenshots, and write-ups welcome.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+      "body": "# Instructions\n\nShow off what you have built, themed, or automated with HELIX Origin tools — setups, libraries, screenshots, and write-ups welcome.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
     },
     {
       "category": "Announcements",
