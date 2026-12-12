@@ -134,7 +134,10 @@ async function updateDiscussion(discussionId, title, body) {
 }
 
 async function pinDiscussion(discussionId) {
-  // Best-effort pin (GitHub GraphQL pinDiscussion requires admin/maintainer permission)
+  // Best-effort only: GitHub's public GraphQL schema has NO pin
+  // mutation for discussions (pinnedDiscussions is query-only), so
+  // pinned seed entries warn until pinned in the web UI by a
+  // maintainer (discussion "..." menu -> Pin discussion).
   const mutation = `
     mutation($discussionId: ID!) {
       pinDiscussion(input: { discussionId: $discussionId }) {

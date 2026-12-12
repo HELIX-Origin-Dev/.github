@@ -16,19 +16,19 @@
     {
       "category": "Ideas",
       "title": "Ideas & Suggestions",
-      "pinned": false,
+      "pinned": true,
       "body": "# Ideas & Suggestions\n\nSuggestions for HELIX Origin projects and the portal go here — new features, improvements, and wild ideas welcome.\n\nConcrete bugs and scoped feature requests for a specific project still belong in that repository's issue tracker.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
     },
     {
       "category": "Polls",
       "title": "Community Polls",
-      "pinned": false,
+      "pinned": true,
       "body": "# Community Polls\n\nCommunity polls run here. Maintainers post polls about project directions, features, and priorities — cast your vote and join the discussion.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
     },
     {
       "category": "Show and tell",
       "title": "Show and tell",
-      "pinned": false,
+      "pinned": true,
       "body": "# Show and tell\n\nShow off what you have built, themed, or automated with HELIX Origin tools — setups, libraries, screenshots, and write-ups welcome.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
     },
     {
