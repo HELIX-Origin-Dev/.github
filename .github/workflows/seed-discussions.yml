@@ -1,25 +1,19 @@
-name: Seed / Reset Org Discussions
+name: Seed Org Discussions
 
+# Idempotent by design: finds the existing thread by title+category and
+# updates its body in place (comments preserved), or creates it once if
+# missing. Discussions are NEVER deleted — the Guestbook thread is the
+# org's single giscus thread and its comments are community data.
 on:
   workflow_dispatch:
     inputs:
-      delete_existing_discussions:
-        description: "Delete ALL existing org discussions before reseeding"
-        type: boolean
-        required: true
-        default: false
-      confirm_delete:
-        description: "Type DELETE to confirm wiping existing discussions (required if delete_existing_discussions is checked)"
-        type: string
-        required: false
-        default: ""
       update_existing:
-        description: "Update body of matching seeded discussion threads when not wiping"
+        description: "Update body of matching seeded discussion threads when it changed"
         type: boolean
         required: true
         default: true
       dry_run:
-        description: "Preview actions without creating or deleting any discussions"
+        description: "Preview actions without creating or updating any discussions"
         type: boolean
         required: true
         default: false
@@ -47,12 +41,10 @@ jobs:
         with:
           node-version: 26
 
-      - name: Reseed GitHub Discussions
+      - name: Seed GitHub Discussions (idempotent)
         env:
           PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
           GH_TOKEN: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
-          DELETE_EXISTING: ${{ inputs.delete_existing_discussions }}
-          CONFIRM_DELETE: ${{ inputs.confirm_delete }}
           UPDATE_EXISTING: ${{ inputs.update_existing }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: node scripts/seed-discussions.mjs

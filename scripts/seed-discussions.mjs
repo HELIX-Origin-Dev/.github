@@ -1,20 +1,29 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+/**
+ * Idempotent org discussion seeder.
+ *
+ * The Guestbook & Comments discussion is the single giscus thread for
+ * the whole org portal: there must only ever be one thread with that
+ * title, and its comments are community data that must never be lost.
+ * Therefore this seeder NEVER deletes discussions. For each seed entry
+ * it finds the existing thread by exact title in the seed category:
+ *   - found    -> updates the body in place only when it changed
+ *                 (comments are preserved), pins when requested
+ *   - not found -> creates exactly one thread
+ *   - same title in a DIFFERENT category -> hard failure (no duplicate
+ *                 is created; a human resolves the conflict)
+ * Duplicate titles inside seed.json itself are rejected up front, and
+ * the workflow concurrency group prevents parallel runs racing creates.
+ */
 const TOKEN = process.env.GH_TOKEN || process.env.PAT_TOKEN || process.env.GITHUB_TOKEN;
 const SEED_FILE = path.resolve(process.cwd(), 'discussions/seed.json');
-const DELETE_EXISTING = String(process.env.DELETE_EXISTING || 'false').toLowerCase() === 'true';
-const CONFIRM_DELETE = String(process.env.CONFIRM_DELETE || '').trim();
 const UPDATE_EXISTING = String(process.env.UPDATE_EXISTING || 'true').toLowerCase() !== 'false';
 const DRY_RUN = String(process.env.DRY_RUN || 'false').toLowerCase() === 'true';
 
 if (!TOKEN) {
   console.error('ERROR: Missing GH_TOKEN / PAT_TOKEN / GITHUB_TOKEN environment variable.');
-  process.exit(1);
-}
-
-if (DELETE_EXISTING && CONFIRM_DELETE !== 'DELETE' && !DRY_RUN) {
-  console.error('ERROR: delete_existing_discussions=true requires confirm_delete to be exactly "DELETE".');
   process.exit(1);
 }
 
@@ -57,6 +66,7 @@ async function fetchRepoAndDiscussions(owner, name) {
             url
             body
             category { id name slug }
+            comments { totalCount }
           }
         }
       }
@@ -84,17 +94,6 @@ async function fetchRepoAndDiscussions(owner, name) {
   }
 
   return { repoId, categories, discussions };
-}
-
-async function deleteDiscussion(id) {
-  const mutation = `
-    mutation($id: ID!) {
-      deleteDiscussion(input: { id: $id }) {
-        discussion { number title }
-      }
-    }
-  `;
-  return graphql(mutation, { id });
 }
 
 async function createDiscussion(repositoryId, categoryId, title, body) {
@@ -154,16 +153,29 @@ function appendSummary(lines) {
   fs.appendFileSync(summaryPath, `${lines.join('\n')}\n`, 'utf8');
 }
 
+const normalizeBody = (s) => String(s || '').replace(/\r\n/g, '\n').trim();
+const titleKey = (t) => String(t || '').trim().toLowerCase();
+
 async function main() {
   const seed = JSON.parse(fs.readFileSync(SEED_FILE, 'utf8'));
   const [owner, name] = String(seed.repository || 'HELIX-Origin-Dev/.github').split('/');
   const entries = Array.isArray(seed.discussions) ? seed.discussions : [];
 
+  // Hard guarantee: seed.json itself can never request duplicates.
+  const seenTitles = new Set();
+  for (const item of entries) {
+    const key = titleKey(item.title);
+    if (seenTitles.has(key)) {
+      throw new Error(`Duplicate entry in seed.json for title "${item.title}" — refusing to seed.`);
+    }
+    seenTitles.add(key);
+  }
+
   console.log(`Target repository : ${owner}/${name}`);
   console.log(`Seed entries      : ${entries.length}`);
-  console.log(`Delete existing   : ${DELETE_EXISTING}`);
   console.log(`Update existing   : ${UPDATE_EXISTING}`);
   console.log(`Dry run           : ${DRY_RUN}`);
+  console.log('Mode              : idempotent find-or-update (never deletes)');
 
   const { repoId, categories, discussions } = await fetchRepoAndDiscussions(owner, name);
   const categoryByName = new Map();
@@ -173,35 +185,15 @@ async function main() {
   }
 
   const summary = [
-    `## Org Discussions Reseed (${owner}/${name})`,
+    `## Org Discussions Seed (${owner}/${name})`,
     `- **Dry run**: \`${DRY_RUN}\``,
-    `- **Delete existing**: \`${DELETE_EXISTING}\``,
+    '- **Mode**: idempotent find-or-update — discussions are never deleted, comments are preserved',
     '',
+    '### Seeded Discussions',
   ];
 
-  let remainingDiscussions = [...discussions];
-
-  // Step 1: Optional delete-all wipe of stale discussions
-  if (DELETE_EXISTING) {
-    console.log(`\nDeleting ${discussions.length} existing discussion(s)...`);
-    summary.push(`### Deleted Existing Discussions (${discussions.length})`);
-    for (const d of discussions) {
-      if (DRY_RUN) {
-        console.log(`  [dry-run] Would delete #${d.number}: ${d.title}`);
-        summary.push(`- [dry-run] Would delete #${d.number}: ${d.title}`);
-      } else {
-        await deleteDiscussion(d.id);
-        console.log(`  Deleted #${d.number}: ${d.title}`);
-        summary.push(`- Deleted #${d.number}: ${d.title}`);
-      }
-    }
-    remainingDiscussions = DRY_RUN ? remainingDiscussions : [];
-    summary.push('');
-  }
-
-  // Step 2: Seed or update threads from discussions/seed.json
-  console.log('\nSeeding discussions from discussions/seed.json...');
-  summary.push('### Seeded Discussions');
+  const remaining = [...discussions];
+  let failures = 0;
 
   for (const item of entries) {
     const catKey = String(item.category || 'General').toLowerCase();
@@ -212,32 +204,48 @@ async function main() {
       );
     }
 
-    const existing = remainingDiscussions.find(
-      (d) => d.title.trim().toLowerCase() === String(item.title).trim().toLowerCase()
+    const sameTitle = remaining.filter((d) => titleKey(d.title) === titleKey(item.title));
+    const existing = sameTitle.find(
+      (d) => String(d.category?.name || '').toLowerCase() === String(cat.name).toLowerCase()
     );
 
-    if (existing && !DELETE_EXISTING) {
-      if (UPDATE_EXISTING) {
+    if (sameTitle.length && !existing) {
+      failures += 1;
+      const clash = sameTitle[0];
+      const msg = `Title conflict: "${item.title}" already exists in category "${clash.category?.name}" (#${clash.number}), not "${cat.name}". Refusing to create a duplicate — resolve manually.`;
+      console.error(`  ERROR: ${msg}`);
+      summary.push(`- ERROR (title conflict, nothing created): ${msg}`);
+      continue;
+    }
+
+    if (existing) {
+      const commentCount = existing.comments?.totalCount ?? 0;
+      const unchanged = normalizeBody(existing.body) === normalizeBody(item.body);
+      if (UPDATE_EXISTING && !unchanged) {
         if (DRY_RUN) {
-          console.log(`  [dry-run] Would update #${existing.number}: ${item.title}`);
-          summary.push(`- [dry-run] Would update #${existing.number}: ${item.title}`);
+          console.log(`  [dry-run] Would update body of #${existing.number}: ${item.title} (${commentCount} comments preserved)`);
+          summary.push(`- [dry-run] Would update body of [#${existing.number} — ${item.title}](${existing.url}) (${commentCount} comments preserved)`);
         } else {
           const updated = await updateDiscussion(existing.id, item.title, item.body);
-          console.log(`  Updated #${updated.number}: ${updated.title} (${updated.url})`);
-          summary.push(`- Updated [#${updated.number} — ${updated.title}](${updated.url})`);
+          console.log(`  Updated #${updated.number}: ${updated.title} (${updated.url}) — ${commentCount} comments preserved`);
+          summary.push(`- Updated [#${updated.number} — ${updated.title}](${updated.url}) (${commentCount} comments preserved)`);
         }
       } else {
-        console.log(`  Skipped existing #${existing.number}: ${item.title}`);
-        summary.push(`- Skipped existing #${existing.number}: ${item.title}`);
+        console.log(`  Unchanged #${existing.number}: ${item.title} (${commentCount} comments preserved)`);
+        summary.push(`- Unchanged [#${existing.number} — ${item.title}](${existing.url}) (${commentCount} comments preserved)`);
+      }
+      if (item.pinned && !DRY_RUN) {
+        await pinDiscussion(existing.id);
       }
       continue;
     }
 
     if (DRY_RUN) {
-      console.log(`  [dry-run] Would create [${cat.name}] "${item.title}"`);
+      console.log(`  [dry-run] Would create [${cat.name}] "${item.title}" (no existing thread with this title)`);
       summary.push(`- [dry-run] Would create **${item.title}** in \`${cat.name}\``);
     } else {
       const created = await createDiscussion(repoId, cat.id, item.title, item.body);
+      remaining.push({ ...created, category: cat, body: item.body, comments: { totalCount: 0 } });
       console.log(`  Created #${created.number}: ${created.title} (${created.url})`);
       let pinnedNote = '';
       if (item.pinned) {
@@ -249,6 +257,10 @@ async function main() {
   }
 
   appendSummary(summary);
+  if (failures > 0) {
+    console.error(`\nDone with ${failures} conflict(s) — see summary. No duplicates were created.`);
+    process.exit(1);
+  }
   console.log('\nDone.');
 }
 
