@@ -3,45 +3,9 @@
   "discussions": [
     {
       "category": "Q&A",
-      "title": "LZ Launcher — Q&A",
-      "pinned": false,
-      "body": "# LZ Launcher — Q&A\n\nQuestions about **LZ Launcher** go here — setup help, troubleshooting, and how-to questions.\n\nFor bugs and feature requests, please open an issue in the repository instead: https://github.com/HELIX-Origin-Dev/lz-launcher/issues\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
-    },
-    {
-      "category": "Q&A",
-      "title": "NH Reader — Q&A",
-      "pinned": false,
-      "body": "# NH Reader — Q&A\n\nQuestions about **NH Reader** go here — setup help, troubleshooting, and how-to questions.\n\nFor bugs and feature requests, please open an issue in the repository instead: https://github.com/HELIX-Origin-Dev/nh-reader/issues\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
-    },
-    {
-      "category": "Q&A",
-      "title": "R34V Player — Q&A",
-      "pinned": false,
-      "body": "# R34V Player — Q&A\n\nQuestions about **R34V Player** go here — setup help, troubleshooting, and how-to questions.\n\nFor bugs and feature requests, please open an issue in the repository instead: https://github.com/HELIX-Origin-Dev/r34v-player/issues\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
-    },
-    {
-      "category": "Q&A",
-      "title": "Windows CFA Manager — Q&A",
-      "pinned": false,
-      "body": "# Windows CFA Manager — Q&A\n\nQuestions about **Windows CFA Manager** go here — setup help, troubleshooting, and how-to questions.\n\nFor bugs and feature requests, please open an issue in the repository instead: https://github.com/HELIX-Origin-Dev/windows-cfa-manager/issues\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
-    },
-    {
-      "category": "Q&A",
-      "title": "Windows MKLink TUI — Q&A",
-      "pinned": false,
-      "body": "# Windows MKLink TUI — Q&A\n\nQuestions about **Windows MKLink TUI** go here — setup help, troubleshooting, and how-to questions.\n\nFor bugs and feature requests, please open an issue in the repository instead: https://github.com/HELIX-Origin-Dev/windows-mklink-tui/issues\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
-    },
-    {
-      "category": "Q&A",
-      "title": "Windows Utility Manager — Q&A",
-      "pinned": false,
-      "body": "# Windows Utility Manager — Q&A\n\nQuestions about **Windows Utility Manager** go here — setup help, troubleshooting, and how-to questions.\n\nFor bugs and feature requests, please open an issue in the repository instead: https://github.com/HELIX-Origin-Dev/windows-utility-manager/issues\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
-    },
-    {
-      "category": "Q&A",
-      "title": "HELIX Standards — Q&A",
-      "pinned": false,
-      "body": "# HELIX Standards — Q&A\n\nQuestions about **HELIX Standards** go here — setup help, troubleshooting, and how-to questions.\n\nFor bugs and feature requests, please open an issue in the repository instead: https://github.com/HELIX-Origin-Dev/helix-standards/issues\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+      "title": "Q&A",
+      "pinned": true,
+      "body": "# Q&A\n\nQuestions about HELIX Origin projects go here — setup help, troubleshooting, and how-to questions for any project. Please name the project in your comment so maintainers can route it.\n\nFor bugs and feature requests, please open an issue in the project repository instead.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
     },
     {
       "category": "General",
