@@ -1,3 +1,11 @@
+# Secrets, logs & OS/editor artifacts
+.env
+.env.*
+!.env.example
+*.log
+logs/
+.DS_Store
+Thumbs.db
 
 # Local agent/tooling artifacts - never commit (HELIX standard)
 /.opencode/
