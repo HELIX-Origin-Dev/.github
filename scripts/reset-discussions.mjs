@@ -78,7 +78,7 @@ async function deleteDiscussion(id) {
   const mutation = `
     mutation($id: ID!) {
       deleteDiscussion(input: { id: $id }) {
-        deletedDiscussionId
+        discussion { id number }
       }
     }`;
   return graphql(mutation, { id });
