@@ -48,18 +48,6 @@
       "title": "General",
       "pinned": true,
       "body": "# General\n\nGeneral HELIX Origin announcements are posted here as comments.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
-    },
-    {
-      "category": "Q&A",
-      "title": "Q&A discussion",
-      "pinned": false,
-      "body": "# Q&A discussion\n\nThis is the community Q&A thread for all HELIX Origin projects — ask questions and help answer them here (the seeded \"Q&A\" thread above explains the section and is read-only for non-maintainers).\n\nPlease name the project in your comment. For bugs and feature requests, please open an issue in the project repository instead.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
-    },
-    {
-      "category": "General",
-      "title": "General discussion",
-      "pinned": false,
-      "body": "# General discussion\n\nOpen community discussion for HELIX Origin goes here (the seeded \"Guestbook & Comments\" thread above explains the section and is read-only for non-maintainers).\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
     }
   ]
 }
