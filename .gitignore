@@ -1,0 +1,8 @@
+
+# Local agent/tooling artifacts - never commit (HELIX standard)
+/.opencode/
+AGENTS.md
+HANDOFF.md
+CLAUDE.md
+/.cursor/
+/.continue/
