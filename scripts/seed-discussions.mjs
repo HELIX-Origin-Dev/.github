@@ -4,11 +4,15 @@ import path from 'node:path';
 /**
  * Idempotent org discussion seeder.
  *
- * The Guestbook & Comments discussion is the single giscus thread for
- * the whole org portal: there must only ever be one thread with that
- * title, and its comments are community data that must never be lost.
- * Therefore this seeder NEVER deletes discussions. For each seed entry
- * it finds the existing thread by exact title in the seed category:
+ * Seeded threads are community data once created: there must only
+ * ever be one thread per seeded title, and its comments must never
+ * be lost. Therefore this seeder NEVER deletes discussions (the
+ * separate reset-discussions workflow owns the destructive reset).
+ * GitHub categories themselves cannot be created via any public API;
+ * the org categories are exactly Announcements, General, Ideas,
+ * Polls, Q&A, Show and tell, and seed entries must use those names.
+ * For each seed entry it finds the existing thread by exact title
+ * in the seed category:
  *   - found    -> updates the body in place only when it changed
  *                 (comments are preserved), pins when requested
  *   - not found -> creates exactly one thread
@@ -178,6 +182,7 @@ async function main() {
   console.log('Mode              : idempotent find-or-update (never deletes)');
 
   const { repoId, categories, discussions } = await fetchRepoAndDiscussions(owner, name);
+  console.log(`Categories found  : ${categories.map((c) => c.name).join(', ')}`);
   const categoryByName = new Map();
   for (const cat of categories) {
     categoryByName.set(cat.name.toLowerCase(), cat);

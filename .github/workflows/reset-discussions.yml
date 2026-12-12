@@ -1,0 +1,52 @@
+name: Reset Org Discussions
+
+# DESTRUCTIVE: deletes EVERY discussion thread in HELIX-Origin-Dev/.github
+# (including comments) so seed-discussions.yml can recreate the correct
+# set from scratch. Categories are never touched (GitHub has no API for
+# category create/delete).
+# Safety gates: dry_run defaults to true (list only); real deletion also
+# requires typing DELETE_ALL_DISCUSSIONS into the confirm input.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview only — list threads without deleting"
+        type: boolean
+        required: true
+        default: true
+      confirm:
+        description: "Type DELETE_ALL_DISCUSSIONS to actually delete every thread"
+        type: string
+        required: true
+        default: ""
+
+permissions:
+  contents: read
+  discussions: write
+
+concurrency:
+  group: seed-discussions
+  cancel-in-progress: false
+
+jobs:
+  reset:
+    name: Reset Org Discussions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Reset GitHub Discussions (delete all threads)
+        env:
+          PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+          GH_TOKEN: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          RESET_CONFIRM: ${{ inputs.confirm }}
+        run: node scripts/reset-discussions.mjs

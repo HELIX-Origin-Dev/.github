@@ -42,6 +42,48 @@
       "title": "HELIX Standards — Q&A",
       "pinned": false,
       "body": "# HELIX Standards — Q&A\n\nQuestions about **HELIX Standards** go here — setup help, troubleshooting, and how-to questions.\n\nFor bugs and feature requests, please open an issue in the repository instead: https://github.com/HELIX-Origin-Dev/helix-standards/issues\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+    },
+    {
+      "category": "General",
+      "title": "Guestbook & Comments",
+      "pinned": true,
+      "body": "# Guestbook & Comments\n\nGeneral HELIX Origin community discussion — introductions, feedback, and anything that does not fit Q&A, Ideas, Polls, or Show and tell.\n\nProject-specific questions belong in the project Q&A threads; product releases are announced in Announcements.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+    },
+    {
+      "category": "Ideas",
+      "title": "Ideas & Suggestions",
+      "pinned": false,
+      "body": "# Ideas & Suggestions\n\nSuggestions for HELIX Origin projects and the portal go here — new features, improvements, and wild ideas welcome.\n\nConcrete bugs and scoped feature requests for a specific project still belong in that repository's issue tracker.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+    },
+    {
+      "category": "Polls",
+      "title": "Community Polls",
+      "pinned": false,
+      "body": "# Community Polls\n\nCommunity polls run here. Maintainers post polls about project directions, features, and priorities — cast your vote and join the discussion.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+    },
+    {
+      "category": "Show and tell",
+      "title": "Show and tell",
+      "pinned": false,
+      "body": "# Show and tell\n\nShow off what you have built, themed, or automated with HELIX Origin tools — setups, libraries, screenshots, and write-ups welcome.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+    },
+    {
+      "category": "Announcements",
+      "title": "Releases",
+      "pinned": true,
+      "body": "# Releases\n\nRelease announcements for HELIX Origin projects are posted here as comments — one comment per stable release.\n\nThe newest announcement across the purpose threads is also shown on the portal. Per-release download links live on each project's GitHub releases page.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+    },
+    {
+      "category": "Announcements",
+      "title": "Docs",
+      "pinned": true,
+      "body": "# Docs\n\nDocumentation update announcements are posted here as comments whenever a project's docs change.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+    },
+    {
+      "category": "Announcements",
+      "title": "General",
+      "pinned": true,
+      "body": "# General\n\nGeneral HELIX Origin announcements are posted here as comments.\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
     }
   ]
 }
