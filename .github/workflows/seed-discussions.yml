@@ -2,8 +2,10 @@ name: Seed Org Discussions
 
 # Idempotent by design: finds the existing thread by title+category and
 # updates its body in place (comments preserved), or creates it once if
-# missing. Discussions are NEVER deleted — the Guestbook thread is the
-# org's single giscus thread and its comments are community data.
+# missing. Discussions are NEVER deleted or recreated — deleting a
+# thread would erase its comments. Current seed: one "<Project> — Q&A"
+# thread per project in the Q&A category (the legacy Guestbook thread
+# is no longer seeded/surfaced, but is left untouched on GitHub).
 on:
   workflow_dispatch:
     inputs:

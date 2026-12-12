@@ -2,10 +2,46 @@
   "repository": "HELIX-Origin-Dev/.github",
   "discussions": [
     {
-      "category": "General",
-      "title": "Guestbook & Comments",
-      "pinned": true,
-      "body": "# Guestbook & Comments\n\nWelcome to **[HELIX Origin](https://www.helix-origin.club/)**! Leave a comment, question, or quick note below—this thread powers the live comment box on our organization site via **Giscus**.\n\n## Active Projects\n\n- **[LZ Launcher](https://github.com/HELIX-Origin-Dev/lz-launcher)** — Cross-platform desktop game storefront, downloader & library ([Docs](https://lz-launcher.helix-origin.club/))\n- **[NH Reader](https://github.com/HELIX-Origin-Dev/nh-reader)** — Desktop doujin reader & offline CBZ library ([Docs](https://nh-reader.helix-origin.club/))\n- **[R34V Player](https://github.com/HELIX-Origin-Dev/r34v-player)** — Desktop & Android video client and offline MP4 library ([Docs](https://r34v-player.helix-origin.club/))\n- **[Windows CFA Manager](https://github.com/HELIX-Origin-Dev/windows-cfa-manager)** — Compact PowerShell 5.1 & 7+ TUI for safely bulk-managing Windows Defender CFA ([Docs](https://windows-cfa-manager.helix-origin.club/))\n- **[Windows MKLink TUI](https://github.com/HELIX-Origin-Dev/windows-mklink-tui)** — Compact PowerShell 5.1 & 7+ TUI for native Windows `mklink` ([Docs](https://windows-mklink-tui.helix-origin.club/))\n- **[Windows Utility Manager](https://github.com/HELIX-Origin-Dev/windows-utility-manager)** — Catalog of 213 native Windows admin tools, TUI & CLI ([Docs](https://windows-utility-manager.helix-origin.club/))\n- **[HELIX Standards](https://github.com/HELIX-Origin-Dev/helix-standards)** — Standards for all major coding agents, with automation templates & cross-platform TUI ([Docs](https://helix-standards.helix-origin.club/))\n\n> For bug reports or feature requests on a specific project, please open an issue in that repository. For security reports, use GitHub's Private Vulnerability Reporting.\n"
+      "category": "Q&A",
+      "title": "LZ Launcher — Q&A",
+      "pinned": false,
+      "body": "# LZ Launcher — Q&A\n\nQuestions about **LZ Launcher** go here — setup help, troubleshooting, and how-to questions.\n\nFor bugs and feature requests, please open an issue in the repository instead: https://github.com/HELIX-Origin-Dev/lz-launcher/issues\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+    },
+    {
+      "category": "Q&A",
+      "title": "NH Reader — Q&A",
+      "pinned": false,
+      "body": "# NH Reader — Q&A\n\nQuestions about **NH Reader** go here — setup help, troubleshooting, and how-to questions.\n\nFor bugs and feature requests, please open an issue in the repository instead: https://github.com/HELIX-Origin-Dev/nh-reader/issues\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+    },
+    {
+      "category": "Q&A",
+      "title": "R34V Player — Q&A",
+      "pinned": false,
+      "body": "# R34V Player — Q&A\n\nQuestions about **R34V Player** go here — setup help, troubleshooting, and how-to questions.\n\nFor bugs and feature requests, please open an issue in the repository instead: https://github.com/HELIX-Origin-Dev/r34v-player/issues\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+    },
+    {
+      "category": "Q&A",
+      "title": "Windows CFA Manager — Q&A",
+      "pinned": false,
+      "body": "# Windows CFA Manager — Q&A\n\nQuestions about **Windows CFA Manager** go here — setup help, troubleshooting, and how-to questions.\n\nFor bugs and feature requests, please open an issue in the repository instead: https://github.com/HELIX-Origin-Dev/windows-cfa-manager/issues\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+    },
+    {
+      "category": "Q&A",
+      "title": "Windows MKLink TUI — Q&A",
+      "pinned": false,
+      "body": "# Windows MKLink TUI — Q&A\n\nQuestions about **Windows MKLink TUI** go here — setup help, troubleshooting, and how-to questions.\n\nFor bugs and feature requests, please open an issue in the repository instead: https://github.com/HELIX-Origin-Dev/windows-mklink-tui/issues\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+    },
+    {
+      "category": "Q&A",
+      "title": "Windows Utility Manager — Q&A",
+      "pinned": false,
+      "body": "# Windows Utility Manager — Q&A\n\nQuestions about **Windows Utility Manager** go here — setup help, troubleshooting, and how-to questions.\n\nFor bugs and feature requests, please open an issue in the repository instead: https://github.com/HELIX-Origin-Dev/windows-utility-manager/issues\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
+    },
+    {
+      "category": "Q&A",
+      "title": "HELIX Standards — Q&A",
+      "pinned": false,
+      "body": "# HELIX Standards — Q&A\n\nQuestions about **HELIX Standards** go here — setup help, troubleshooting, and how-to questions.\n\nFor bugs and feature requests, please open an issue in the repository instead: https://github.com/HELIX-Origin-Dev/helix-standards/issues\n\n> Powered by GitHub Discussions in HELIX-Origin-Dev/.github."
     }
   ]
 }
