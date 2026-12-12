@@ -168,12 +168,17 @@ async function main() {
   const [owner, name] = String(seed.repository || 'HELIX-Origin-Dev/.github').split('/');
   const entries = Array.isArray(seed.discussions) ? seed.discussions : [];
 
-  // Hard guarantee: seed.json itself can never request duplicates.
+  // Hard guarantee: seed.json itself can never request duplicates
+  // within a category. Identical titles in DIFFERENT categories
+  // are legitimate (e.g. every explainer thread is titled
+  // "Instructions") and are matched per-category below.
   const seenTitles = new Set();
   for (const item of entries) {
-    const key = titleKey(item.title);
+    const key = `${titleKey(item.category || 'General')}::${titleKey(item.title)}`;
     if (seenTitles.has(key)) {
-      throw new Error(`Duplicate entry in seed.json for title "${item.title}" — refusing to seed.`);
+      throw new Error(
+        `Duplicate entry in seed.json for category "${item.category}" title "${item.title}" — refusing to seed.`
+      );
     }
     seenTitles.add(key);
   }
