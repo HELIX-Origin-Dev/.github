@@ -1,14 +1,15 @@
 import fs from 'node:fs';
 
 /**
- * Org discussion PRUNE: Discussions now serve announcements only.
- * The three standing purpose threads in the Announcements category
- * (Releases / Docs / General — the announcer's per-channel threads)
- * are kept; every other thread (seeded "Instructions" explainers in
- * unused categories, legacy per-release threads, guestbook) is
- * pruned. Categories themselves are never touched (GitHub has no
- * API to create/delete them) — unused categories are REPORTED for
- * manual removal in repo settings.
+ * Org discussion PRUNE: Discussions serve announcements (the three
+ * standing purpose threads in the Announcements category — Releases /
+ * Docs / General, the announcer's per-channel threads) plus one
+ * seeded introduction post per community category (see
+ * scripts/seed-discussion-intros.mjs). Both sets are kept; every
+ * other thread (legacy per-release threads, guestbook, stray seeds)
+ * is pruned. Categories themselves are never touched (GitHub has no
+ * API to create/delete them) — a category with neither a purpose nor
+ * an intro thread is REPORTED.
  *
  * Safety gates (same pattern as the retired reset workflow):
  *   1. DRY_RUN (default true in the workflow) only lists candidates.
@@ -27,6 +28,17 @@ const EXECUTE = !DRY_RUN && CONFIRM === 'PRUNE_UNUSED_DISCUSSIONS';
 
 const KEEP_CATEGORY = 'Announcements';
 const KEEP_TITLES = new Set(['Releases', 'Docs', 'General']);
+
+// Seeded per-category intro posts (scripts/seed-discussion-intros.mjs):
+// matched on exact (category, title) like the purpose threads, so a
+// prune can never delete the intros the seeder created.
+const KEEP_INTROS = new Set([
+  'General::Welcome to General — start here',
+  'Q&A::Welcome to Q&A — how to ask a good question',
+  'Ideas::Welcome to Ideas — suggest features and improvements',
+  'Polls::Welcome to Polls — community votes and questions',
+  "Show and tell::Welcome to Show and tell — share what you've made",
+]);
 
 if (!TOKEN) {
   console.error('ERROR: Missing GH_TOKEN / PAT_TOKEN / GITHUB_TOKEN environment variable.');
@@ -123,14 +135,16 @@ async function main() {
   const candidates = [];
   for (const d of discussions) {
     const category = d.category?.name || '';
-    if (category === KEEP_CATEGORY && KEEP_TITLES.has(d.title)) kept.push(d);
+    const isPurpose = category === KEEP_CATEGORY && KEEP_TITLES.has(d.title);
+    const isIntro = KEEP_INTROS.has(`${category}::${d.title}`);
+    if (isPurpose || isIntro) kept.push(d);
     else candidates.push(d);
   }
 
   const summary = [
     `## Org Discussions Prune (${OWNER}/${NAME})`,
     `- **Execute**: ${EXECUTE} (dry run: ${DRY_RUN})`,
-    `- **Kept**: ${kept.length} purpose threads (${kept.map((d) => `#${d.number} "${d.title}"`).join(', ') || 'none'})`,
+    `- **Kept**: ${kept.length} threads (purpose + seeded intros) (${kept.map((d) => `#${d.number} "${d.title}"`).join(', ') || 'none'})`,
     `- **Prune candidates**: ${candidates.length}`,
     '',
   ];
@@ -149,21 +163,22 @@ async function main() {
     summary.push(`- Pruned ${label}`);
   }
 
-  // Categories are report-only (no API to delete them): any category
-  // with no kept threads is unused now that Discussions serve
-  // announcements only — remove it manually in repo settings.
+  // Categories are report-only (no API to create/delete them): any
+  // category with no kept threads (purpose or seeded intro) is
+  // reported so drift is visible — seed an intro (seed-discussion-
+  // intros) or remove it manually in repo settings.
   const keptCategories = new Set(kept.map((d) => d.category?.name));
   const unused = categories.filter((c) => !keptCategories.has(c.name));
   if (unused.length) {
-    summary.push('', '### Unused categories (remove manually in Settings → Community)',
+    summary.push('', '### Categories without a kept thread (seed an intro or remove manually in Settings → Community)',
       ...unused.map((c) => `- ${c.name} (\`${c.id}\`)`));
-    console.log(`Unused categories (manual removal): ${unused.map((c) => c.name).join(', ')}`);
+    console.log(`Categories without a kept thread: ${unused.map((c) => c.name).join(', ')}`);
   }
 
   appendSummary(summary);
   console.log(
     EXECUTE
-      ? `\nDone. Pruned ${deleted} thread(s); kept ${kept.length} purpose thread(s).`
+      ? `\nDone. Pruned ${deleted} thread(s); kept ${kept.length} thread(s) (purpose + intros).`
       : '\nDone (dry run). Nothing deleted.'
   );
   if (!DRY_RUN && !EXECUTE) {

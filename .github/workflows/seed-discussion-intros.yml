@@ -1,0 +1,55 @@
+name: Seed Discussion Intros
+
+# Seed one proper introduction post into each community category of
+# HELIX-Origin-Dev/.github (General / Ideas / Polls / Q&A / Show and
+# tell) so no category sits empty. Announcements is untouched — the
+# hub announcer owns its purpose threads (Releases / Docs / General).
+# Idempotent: categories that already have their intro thread
+# (matched on category + title) are skipped. Intro threads are
+# prune-protected (see scripts/prune-discussions.mjs keep-list).
+# Safety gates: dry_run defaults to true (list only); real seeding
+# also requires typing SEED_DISCUSSION_INTROS into confirm.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview only — list would-creates without posting"
+        type: boolean
+        required: true
+        default: true
+      confirm:
+        description: "Type SEED_DISCUSSION_INTROS to actually seed intro posts"
+        type: string
+        required: true
+        default: ""
+
+permissions:
+  contents: read
+  discussions: write
+
+concurrency:
+  group: seed-discussion-intros
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    name: Seed Discussion Intros
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Seed missing category intro posts
+        env:
+          PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+          GH_TOKEN: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          SEED_CONFIRM: ${{ inputs.confirm }}
+        run: node scripts/seed-discussion-intros.mjs

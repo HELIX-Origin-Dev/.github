@@ -1,17 +1,16 @@
 name: Prune Org Discussions
 
-# Discussions now serve announcements only: the hub announcer posts
-# per-channel COMMENTS into three standing purpose threads in the
-# Announcements category (Releases / Docs / General) of
-# HELIX-Origin-Dev/.github. Everything else — seeded "Instructions"
-# explainers in unused categories (General/Ideas/Polls/Q&A/Show and
-# tell), legacy per-release threads, the old guestbook — is unused
-# and gets pruned here. This replaces the retired seed-discussions
-# workflow (and reset-discussions): purpose threads are NEVER
-# candidates, matched on (category, title) exactly like the
-# announcer resolves them. Categories cannot be deleted via the API
-# (GitHub limitation) — the run reports unused ones for manual
-# removal in repo settings.
+# Discussions serve announcements (hub announcer per-channel COMMENTS
+# into three standing purpose threads in the Announcements category —
+# Releases / Docs / General — of HELIX-Origin-Dev/.github) plus one
+# seeded intro post per community category (General / Ideas / Polls /
+# Q&A / Show and tell — see seed-discussion-intros.yml). Purpose and
+# intro threads are NEVER candidates, matched on (category, title)
+# exactly like the announcer/seeder resolve them; everything else
+# (legacy per-release threads, the old guestbook, stray seeds) gets
+# pruned here. Categories cannot be created/deleted via the API
+# (GitHub limitation) — the run reports any category left without a
+# kept thread.
 # Safety gates: dry_run defaults to true (list only); real pruning
 # also requires typing PRUNE_UNUSED_DISCUSSIONS into confirm.
 on:
