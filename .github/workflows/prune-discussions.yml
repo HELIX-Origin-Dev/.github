@@ -1,4 +1,5 @@
-name: Prune Org Discussions
+name: Prune Discussions
+run-name: "Prune Discussions · ${{ github.event_name }} · ${{ github.ref_name }}"
 
 # Discussions serve announcements (hub announcer per-channel COMMENTS
 # into three standing purpose threads in the Announcements category —

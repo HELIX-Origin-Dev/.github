@@ -1,4 +1,5 @@
 name: Seed Discussion Intros
+run-name: "Seed Discussion Intros · ${{ github.event_name }} · ${{ github.ref_name }}"
 
 # Seed one proper introduction post into each community category of
 # HELIX-Origin-Dev/.github (General / Ideas / Polls / Q&A / Show and
