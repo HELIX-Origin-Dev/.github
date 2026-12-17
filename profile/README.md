@@ -33,7 +33,7 @@
 | **[Windows MKLink TUI](https://github.com/HELIX-Origin-Dev/windows-mklink-tui)** — Safe `mklink` manager TUI & CLI | Windows (PowerShell 5.1 & 7+) | [Repo](https://github.com/HELIX-Origin-Dev/windows-mklink-tui) · [Docs](https://windows-mklink-tui.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/windows-mklink-tui/releases) |
 | **[HELIX Standards](https://github.com/HELIX-Origin-Dev/helix-standards)** — Standards for all major coding agents, with TUI browser | Windows · macOS · Linux | [Repo](https://github.com/HELIX-Origin-Dev/helix-standards) · [Docs](https://helix-standards.helix-origin.club/) |
 | **[HELIX Test Lab](https://github.com/HELIX-Origin-Dev/helix-test-lab)** — Cross-platform test gate: reusable three-OS CI workflows & org tooling | CI (Windows · macOS · Linux) | [Repo](https://github.com/HELIX-Origin-Dev/helix-test-lab) |
-| **[xplat-lab](https://github.com/HELIX-Origin-Dev/xplat-lab)** — Fetchable, checksum-verified Linux test environments (QEMU VMs, containers) | Linux | [Repo](https://github.com/HELIX-Origin-Dev/xplat-lab) · [Docs](https://xplat-lab.helix-origin.club/) |
+| **[XPlat Lab](https://github.com/HELIX-Origin-Dev/xplat-lab)** — Fetchable, checksum-verified Linux test environments (QEMU VMs, containers) | Linux | [Repo](https://github.com/HELIX-Origin-Dev/xplat-lab) · [Docs](https://xplat-lab.helix-origin.club/) |
 
 ---
 
