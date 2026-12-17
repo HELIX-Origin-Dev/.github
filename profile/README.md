@@ -10,7 +10,7 @@
   <a href="https://github.com/HELIX-Origin-Dev/.github/discussions"><img src="https://img.shields.io/badge/Community-Discussions-818cf8?style=plastic&amp;labelColor=090b12" alt="Discussions" height="22" /></a>
 </p>
 
-**HELIX Origin** builds clean, open-source desktop, mobile, and Windows terminal applications focused on usability, privacy, and modern OS security standards.
+**HELIX Origin** builds clean, open-source desktop applications and Windows terminal tools focused on usability, privacy, and modern OS security standards.
 
 ---
 
@@ -20,7 +20,7 @@
 |---|---|---|
 | **[LZ Launcher](https://github.com/HELIX-Origin-Dev/lz-launcher)** — Game storefront & library for LewdZone.com | Windows · macOS · Linux | [Repo](https://github.com/HELIX-Origin-Dev/lz-launcher) · [Docs](https://lz-launcher.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/lz-launcher/releases) |
 | **[NH Reader](https://github.com/HELIX-Origin-Dev/nh-reader)** — Doujin reader & offline `.cbz` library for nhentai.net | Windows · macOS · Linux | [Repo](https://github.com/HELIX-Origin-Dev/nh-reader) · [Docs](https://nh-reader.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/nh-reader/releases) |
-| **[R34V Player](https://github.com/HELIX-Origin-Dev/r34v-player)** — Video client & offline `.mp4` library for rule34video.com | Windows · macOS · Linux · Android | [Repo](https://github.com/HELIX-Origin-Dev/r34v-player) · [Docs](https://r34v-player.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/r34v-player/releases) |
+| **[R34V Player](https://github.com/HELIX-Origin-Dev/r34v-player)** — Video client & offline `.mp4` library for rule34video.com | Windows · macOS · Linux | [Repo](https://github.com/HELIX-Origin-Dev/r34v-player) · [Docs](https://r34v-player.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/r34v-player/releases) |
 
 ---
 
@@ -32,6 +32,8 @@
 | **[Windows CFA Manager](https://github.com/HELIX-Origin-Dev/windows-cfa-manager)** — Windows Defender CFA manager TUI & CLI | Windows (PowerShell 5.1 & 7+) | [Repo](https://github.com/HELIX-Origin-Dev/windows-cfa-manager) · [Docs](https://windows-cfa-manager.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/windows-cfa-manager/releases) |
 | **[Windows MKLink TUI](https://github.com/HELIX-Origin-Dev/windows-mklink-tui)** — Safe `mklink` manager TUI & CLI | Windows (PowerShell 5.1 & 7+) | [Repo](https://github.com/HELIX-Origin-Dev/windows-mklink-tui) · [Docs](https://windows-mklink-tui.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/windows-mklink-tui/releases) |
 | **[HELIX Standards](https://github.com/HELIX-Origin-Dev/helix-standards)** — Standards for all major coding agents, with TUI browser | Windows · macOS · Linux | [Repo](https://github.com/HELIX-Origin-Dev/helix-standards) · [Docs](https://helix-standards.helix-origin.club/) |
+| **[HELIX Test Lab](https://github.com/HELIX-Origin-Dev/helix-test-lab)** — Cross-platform test gate: reusable three-OS CI workflows & org tooling | CI (Windows · macOS · Linux) | [Repo](https://github.com/HELIX-Origin-Dev/helix-test-lab) |
+| **[xplat-lab](https://github.com/HELIX-Origin-Dev/xplat-lab)** — Fetchable, checksum-verified Linux test environments (QEMU VMs, containers) | Linux | [Repo](https://github.com/HELIX-Origin-Dev/xplat-lab) · [Docs](https://xplat-lab.helix-origin.club/) |
 
 ---
 
@@ -51,7 +53,7 @@
 
 - **Bug Reports & Feature Requests:** Open an issue in the relevant project repository.
 - **Security Vulnerabilities:** Report privately via GitHub Security Advisories in the affected repository (see each repository's `SECURITY.md`).
-- **Organization Questions:** Join our community thread in [HELIX-Origin-Dev/.github Discussions](https://github.com/HELIX-Origin-Dev/.github/discussions).
+- **Questions & Community:** Use [Discussions](https://github.com/HELIX-Origin-Dev/.github/discussions) — **Q&A** for project questions, **Ideas** for suggestions, **Polls** for community votes, **Show and tell** for your creations, and the **Announcements** category for release/docs/news posts. Each category has a short intro post to get you started.
 
 ---
 
