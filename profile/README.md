@@ -29,14 +29,16 @@
     <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/r34v-player"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/r34v-player/main/.github/branding/logo/png/r34v-player-256x256-dark.png" alt="R34V Player" width="64" /></a></td>
     <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/r34v-player">R34V Player</a></strong> — Video client &amp; offline <code>.mp4</code> library for rule34video.com · Windows · macOS · Linux<br /><sub><a href="https://github.com/HELIX-Origin-Dev/r34v-player">Repo</a> · <a href="https://r34v-player.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/r34v-player/releases">Releases</a></sub></td>
   </tr>
+  <tr>
+    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/windows-utility-manager"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/windows-utility-manager/main/.github/branding/logo/png/windows-utility-manager-256x256-dark.png" alt="Windows Utility Manager" width="64" /></a></td>
+    <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/windows-utility-manager">Windows Utility Manager</a></strong> — Native Windows admin tools catalog (213 tools), TUI &amp; CLI · Windows (PowerShell 5.1 &amp; 7+)<br /><sub><a href="https://github.com/HELIX-Origin-Dev/windows-utility-manager">Repo</a> · <a href="https://windows-utility-manager.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/windows-utility-manager/releases">Releases</a></sub></td>
+  </tr>
 </table>
 
 ---
 
 ## 🧰 Tools, Utilities & Standards
 
-- **[Windows Utility Manager](https://github.com/HELIX-Origin-Dev/windows-utility-manager)** — Native Windows admin tools catalog (213 tools), TUI & CLI · Windows (PowerShell 5.1 & 7+)
-  <sub>[Repo](https://github.com/HELIX-Origin-Dev/windows-utility-manager) · [Docs](https://windows-utility-manager.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/windows-utility-manager/releases)</sub>
 - **[Windows CFA Manager](https://github.com/HELIX-Origin-Dev/windows-cfa-manager)** — Windows Defender CFA manager TUI & CLI · Windows (PowerShell 5.1 & 7+)
   <sub>[Repo](https://github.com/HELIX-Origin-Dev/windows-cfa-manager) · [Docs](https://windows-cfa-manager.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/windows-cfa-manager/releases)</sub>
 - **[Windows MKLink TUI](https://github.com/HELIX-Origin-Dev/windows-mklink-tui)** — Safe `mklink` manager TUI & CLI · Windows (PowerShell 5.1 & 7+)
