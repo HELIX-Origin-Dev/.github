@@ -1,16 +1,27 @@
-# Secrets, logs & OS/editor artifacts
+# ════════════════════════════════════════════════════════════════════════════
+#  Git ignore rules
+#
+#  Grouped by purpose (HELIX Origin grouped format). Build output and
+#  local artifacts are ignored; everything tracked here is source.
+# ════════════════════════════════════════════════════════════════════════════
+
+# ── Secrets & credentials ──────────────────────────────────────────────────
 .env
 .env.*
 !.env.example
+
+# ── Logs ───────────────────────────────────────────────────────────────────
 *.log
 logs/
-.DS_Store
-Thumbs.db
 
-# Local agent/tooling artifacts - never commit (HELIX standard)
+# ── Agent artifacts ────────────────────────────────────────────────────────
 /.opencode/
 AGENTS.md
 HANDOFF.md
 CLAUDE.md
 /.cursor/
 /.continue/
+
+# ── OS artifacts ───────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
