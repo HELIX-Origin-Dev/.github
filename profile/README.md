@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="../branding/banners/github-profile-banner-1280x320.png" alt="HELIX Origin" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../branding/banners/github-profile-banner-1280x320.png">
+    <source media="(prefers-color-scheme: light)" srcset="../branding/banners/github-profile-banner-1280x320-light.png">
+    <img src="../branding/banners/github-profile-banner-1280x320.png" alt="HELIX Origin" width="100%" />
+  </picture>
 </p>
 
 # HELIX Origin
@@ -18,19 +22,19 @@
 
 <table>
   <tr>
-    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/lz-launcher"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/lz-launcher/main/.github/branding/logo/png/lz-launcher-256x256-dark.png" alt="LZ Launcher" width="64" /></a></td>
+    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/lz-launcher"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/lz-launcher/main/.github/branding/logo/png/lz-launcher-256x256-dark.png"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/lz-launcher/main/.github/branding/logo/png/lz-launcher-256x256-light.png"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/lz-launcher/main/.github/branding/logo/png/lz-launcher-256x256-dark.png" alt="LZ Launcher" width="64" /></picture></a></td>
     <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/lz-launcher">LZ Launcher</a></strong> — Game storefront &amp; library for LewdZone.com · Windows · macOS · Linux<br /><sub><a href="https://github.com/HELIX-Origin-Dev/lz-launcher">Repo</a> · <a href="https://lz-launcher.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/lz-launcher/releases">Releases</a></sub></td>
   </tr>
   <tr>
-    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/nh-reader"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/nh-reader/main/.github/branding/logo/png/nh-reader-256x256-dark.png" alt="NH Reader" width="64" /></a></td>
+    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/nh-reader"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/nh-reader/main/.github/branding/logo/png/nh-reader-256x256-dark.png"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/nh-reader/main/.github/branding/logo/png/nh-reader-256x256-light.png"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/nh-reader/main/.github/branding/logo/png/nh-reader-256x256-dark.png" alt="NH Reader" width="64" /></picture></a></td>
     <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/nh-reader">NH Reader</a></strong> — Doujin reader &amp; offline <code>.cbz</code> library for nhentai.net · Windows · macOS · Linux<br /><sub><a href="https://github.com/HELIX-Origin-Dev/nh-reader">Repo</a> · <a href="https://nh-reader.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/nh-reader/releases">Releases</a></sub></td>
   </tr>
   <tr>
-    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/r34v-player"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/r34v-player/main/.github/branding/logo/png/r34v-player-256x256-dark.png" alt="R34V Player" width="64" /></a></td>
+    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/r34v-player"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/r34v-player/main/.github/branding/logo/png/r34v-player-256x256-dark.png"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/r34v-player/main/.github/branding/logo/png/r34v-player-256x256-light.png"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/r34v-player/main/.github/branding/logo/png/r34v-player-256x256-dark.png" alt="R34V Player" width="64" /></picture></a></td>
     <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/r34v-player">R34V Player</a></strong> — Video client &amp; offline <code>.mp4</code> library for rule34video.com · Windows · macOS · Linux<br /><sub><a href="https://github.com/HELIX-Origin-Dev/r34v-player">Repo</a> · <a href="https://r34v-player.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/r34v-player/releases">Releases</a></sub></td>
   </tr>
   <tr>
-    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/windows-utility-manager"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/windows-utility-manager/main/.github/branding/logo/png/windows-utility-manager-256x256-dark.png" alt="Windows Utility Manager" width="64" /></a></td>
+    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/windows-utility-manager"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/windows-utility-manager/main/.github/branding/logo/png/windows-utility-manager-256x256-dark.png"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/windows-utility-manager/main/.github/branding/logo/png/windows-utility-manager-256x256-light.png"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/windows-utility-manager/main/.github/branding/logo/png/windows-utility-manager-256x256-dark.png" alt="Windows Utility Manager" width="64" /></picture></a></td>
     <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/windows-utility-manager">Windows Utility Manager</a></strong> — Native Windows admin tools catalog (213 tools), TUI &amp; CLI · Windows (PowerShell 5.1 &amp; 7+)<br /><sub><a href="https://github.com/HELIX-Origin-Dev/windows-utility-manager">Repo</a> · <a href="https://windows-utility-manager.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/windows-utility-manager/releases">Releases</a></sub></td>
   </tr>
 </table>
