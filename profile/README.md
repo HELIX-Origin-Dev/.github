@@ -16,23 +16,20 @@
 
 ## 🚀 Flagship Applications
 
-### [LZ Launcher](https://github.com/HELIX-Origin-Dev/lz-launcher)
-
-Game storefront & library for LewdZone.com — Windows · macOS · Linux
-
-[Repo](https://github.com/HELIX-Origin-Dev/lz-launcher) · [Docs](https://lz-launcher.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/lz-launcher/releases)
-
-### [NH Reader](https://github.com/HELIX-Origin-Dev/nh-reader)
-
-Doujin reader & offline `.cbz` library for nhentai.net — Windows · macOS · Linux
-
-[Repo](https://github.com/HELIX-Origin-Dev/nh-reader) · [Docs](https://nh-reader.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/nh-reader/releases)
-
-### [R34V Player](https://github.com/HELIX-Origin-Dev/r34v-player)
-
-Video client & offline `.mp4` library for rule34video.com — Windows · macOS · Linux
-
-[Repo](https://github.com/HELIX-Origin-Dev/r34v-player) · [Docs](https://r34v-player.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/r34v-player/releases)
+<table>
+  <tr>
+    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/lz-launcher"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/lz-launcher/main/.github/branding/logo/png/lz-launcher-256x256-dark.png" alt="LZ Launcher" width="64" /></a></td>
+    <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/lz-launcher">LZ Launcher</a></strong> — Game storefront &amp; library for LewdZone.com · Windows · macOS · Linux<br /><sub><a href="https://github.com/HELIX-Origin-Dev/lz-launcher">Repo</a> · <a href="https://lz-launcher.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/lz-launcher/releases">Releases</a></sub></td>
+  </tr>
+  <tr>
+    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/nh-reader"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/nh-reader/main/.github/branding/logo/png/nh-reader-256x256-dark.png" alt="NH Reader" width="64" /></a></td>
+    <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/nh-reader">NH Reader</a></strong> — Doujin reader &amp; offline <code>.cbz</code> library for nhentai.net · Windows · macOS · Linux<br /><sub><a href="https://github.com/HELIX-Origin-Dev/nh-reader">Repo</a> · <a href="https://nh-reader.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/nh-reader/releases">Releases</a></sub></td>
+  </tr>
+  <tr>
+    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/r34v-player"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/r34v-player/main/.github/branding/logo/png/r34v-player-256x256-dark.png" alt="R34V Player" width="64" /></a></td>
+    <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/r34v-player">R34V Player</a></strong> — Video client &amp; offline <code>.mp4</code> library for rule34video.com · Windows · macOS · Linux<br /><sub><a href="https://github.com/HELIX-Origin-Dev/r34v-player">Repo</a> · <a href="https://r34v-player.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/r34v-player/releases">Releases</a></sub></td>
+  </tr>
+</table>
 
 ---
 
