@@ -22,8 +22,12 @@
 
 <table>
   <tr>
+    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/taurifier"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/taurifier/main/.github/branding/logo/png/taurifier-256x256-dark.png" alt="Taurifier" width="64" /></a></td>
+    <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/taurifier">Taurifier</a></strong> — Turn websites into native desktop apps with Tauri v2 · Windows · macOS · Linux · Android · iOS<br /><sub><a href="https://github.com/HELIX-Origin-Dev/taurifier">Repo</a> · <a href="https://taurifier.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/taurifier/releases">Releases</a></sub></td>
+  </tr>
+  <tr>
     <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/lz-launcher"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/lz-launcher/main/.github/branding/logo/png/lz-launcher-256x256-dark.png"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/lz-launcher/main/.github/branding/logo/png/lz-launcher-256x256-light.png"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/lz-launcher/main/.github/branding/logo/png/lz-launcher-256x256-dark.png" alt="LZ Launcher" width="64" /></picture></a></td>
-    <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/lz-launcher">LZ Launcher</a></strong> — Game storefront &amp; library for LewdZone.com · Windows · macOS · Linux<br /><sub><a href="https://github.com/HELIX-Origin-Dev/lz-launcher">Repo</a> · <a href="https://lz-launcher.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/lz-launcher/releases">Releases</a></sub></td>
+    <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/lz-launcher">LZ Launcher</a></strong> — Game storefront &amp; library for LewdZone.com · Windows · macOS · Linux · Android<br /><sub><a href="https://github.com/HELIX-Origin-Dev/lz-launcher">Repo</a> · <a href="https://lz-launcher.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/lz-launcher/releases">Releases</a></sub></td>
   </tr>
   <tr>
     <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/nh-reader"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/nh-reader/main/.github/branding/logo/png/nh-reader-256x256-dark.png"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/nh-reader/main/.github/branding/logo/png/nh-reader-256x256-light.png"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/nh-reader/main/.github/branding/logo/png/nh-reader-256x256-dark.png" alt="NH Reader" width="64" /></picture></a></td>
@@ -56,7 +60,7 @@
 - **[HELIX Standards](https://github.com/HELIX-Origin-Dev/helix-standards)** — Standards for all major coding agents, with TUI browser · Windows · macOS · Linux
   <sub>[Repo](https://github.com/HELIX-Origin-Dev/helix-standards) · [Docs](https://helix-standards.helix-origin.club/)</sub>
 - **[HELIX Test Lab](https://github.com/HELIX-Origin-Dev/helix-test-lab)** — Cross-platform test gate: reusable three-OS CI workflows & org tooling · CI (Windows · macOS · Linux)
-  <sub>[Repo](https://github.com/HELIX-Origin-Dev/helix-test-lab)</sub>
+  <sub>[Repo](https://github.com/HELIX-Origin-Dev/helix-test-lab) · [Docs](https://helix-test-lab.helix-origin.club/)</sub>
 
 ---
 
