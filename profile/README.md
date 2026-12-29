@@ -14,53 +14,24 @@
   <a href="https://github.com/HELIX-Origin-Dev/.github/discussions"><img src="https://img.shields.io/badge/Community-Discussions-818cf8?style=plastic&amp;labelColor=090b12" alt="Discussions" height="22" /></a>
 </p>
 
-**HELIX Origin** builds clean, open-source desktop applications and Windows terminal tools focused on usability, privacy, and modern OS security standards.
+**HELIX Origin** builds clean desktop applications and Windows terminal tools focused on usability, privacy, and modern OS security standards. Most of our source code now lives in private repositories; this GitHub organization hosts our public profile, community health files, and the open projects below. Everything we ship is catalogued on the [HELIX Origin Portal](https://www.helix-origin.club/).
 
 ---
 
-## 🚀 Flagship Applications
+## 🚀 Flagship Open Projects
 
-<table>
-  <tr>
-    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/Taurifier"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/Taurifier/main/.github/branding/logo/png/taurifier-256x256-dark.png" alt="Taurifier" width="64" /></a></td>
-    <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/Taurifier">Taurifier</a></strong> — Turn websites into native desktop apps with Tauri v2 · Windows · macOS · Linux · Android · iOS<br /><sub><a href="https://github.com/HELIX-Origin-Dev/Taurifier">Repo</a> · <a href="https://taurifier.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/Taurifier/releases">Releases</a></sub></td>
-  </tr>
-  <tr>
-    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/LZ-Launcher"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/LZ-Launcher/main/.github/branding/logo/png/lz-launcher-256x256.png" alt="LZ Launcher" width="64" /></a></td>
-    <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/LZ-Launcher">LZ Launcher</a></strong> — Game storefront &amp; library for LewdZone.com · Windows · macOS · Linux · Android<br /><sub><a href="https://github.com/HELIX-Origin-Dev/LZ-Launcher">Repo</a> · <a href="https://lz-launcher.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/LZ-Launcher/releases">Releases</a></sub></td>
-  </tr>
-  <tr>
-    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/NH-Reader"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/NH-Reader/main/.github/branding/logo/png/nh-reader-256x256-dark.png"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/NH-Reader/main/.github/branding/logo/png/nh-reader-256x256-light.png"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/NH-Reader/main/.github/branding/logo/png/nh-reader-256x256-dark.png" alt="NH Reader" width="64" /></picture></a></td>
-    <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/NH-Reader">NH Reader</a></strong> — Doujin reader &amp; offline <code>.cbz</code> library for nhentai.net · Windows · macOS · Linux<br /><sub><a href="https://github.com/HELIX-Origin-Dev/NH-Reader">Repo</a> · <a href="https://nh-reader.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/NH-Reader/releases">Releases</a></sub></td>
-  </tr>
-  <tr>
-    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/R34V-Player"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/R34V-Player/main/.github/branding/logo/png/r34v-player-256x256-dark.png"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/R34V-Player/main/.github/branding/logo/png/r34v-player-256x256-light.png"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/R34V-Player/main/.github/branding/logo/png/r34v-player-256x256-dark.png" alt="R34V Player" width="64" /></picture></a></td>
-    <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/R34V-Player">R34V Player</a></strong> — Video client &amp; offline <code>.mp4</code> library for rule34video.com · Windows · macOS · Linux<br /><sub><a href="https://github.com/HELIX-Origin-Dev/R34V-Player">Repo</a> · <a href="https://r34v-player.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/R34V-Player/releases">Releases</a></sub></td>
-  </tr>
-  <tr>
-    <td valign="middle"><a href="https://github.com/HELIX-Origin-Dev/windows-utility-manager"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/windows-utility-manager/main/.github/branding/logo/png/windows-utility-manager-256x256-dark.png"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HELIX-Origin-Dev/windows-utility-manager/main/.github/branding/logo/png/windows-utility-manager-256x256-light.png"><img src="https://raw.githubusercontent.com/HELIX-Origin-Dev/windows-utility-manager/main/.github/branding/logo/png/windows-utility-manager-256x256-dark.png" alt="Windows Utility Manager" width="64" /></picture></a></td>
-    <td valign="middle"><strong><a href="https://github.com/HELIX-Origin-Dev/windows-utility-manager">Windows Utility Manager</a></strong> — Native Windows admin tools catalog (213 tools), TUI &amp; CLI · Windows (PowerShell 5.1 &amp; 7+)<br /><sub><a href="https://github.com/HELIX-Origin-Dev/windows-utility-manager">Repo</a> · <a href="https://windows-utility-manager.helix-origin.club/">Docs</a> · <a href="https://github.com/HELIX-Origin-Dev/windows-utility-manager/releases">Releases</a></sub></td>
-  </tr>
-</table>
-
----
-
-## 🧰 Tools, Utilities & Standards
-
-- **[Windows CFA Manager](https://github.com/HELIX-Origin-Dev/windows-cfa-manager)** — Windows Defender CFA manager TUI & CLI · Windows (PowerShell 5.1 & 7+)
-  <sub>[Repo](https://github.com/HELIX-Origin-Dev/windows-cfa-manager) · [Docs](https://windows-cfa-manager.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/windows-cfa-manager/releases)</sub>
-- **[Windows MKLink TUI](https://github.com/HELIX-Origin-Dev/windows-mklink-tui)** — Safe `mklink` manager TUI & CLI · Windows (PowerShell 5.1 & 7+)
-  <sub>[Repo](https://github.com/HELIX-Origin-Dev/windows-mklink-tui) · [Docs](https://windows-mklink-tui.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/windows-mklink-tui/releases)</sub>
-- **[Dynamic Drive Compaction Manager](https://github.com/HELIX-Origin-Dev/dynamic-drive-compaction-manager)** — NTFS drive compaction TUI & CLI (FSCTL in-place compression, DRY RUN first) · Windows (PowerShell 5.1 & 7+)
-  <sub>[Repo](https://github.com/HELIX-Origin-Dev/dynamic-drive-compaction-manager) · [Docs](https://dynamic-drive-compaction-manager.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/dynamic-drive-compaction-manager/releases)</sub>
-- **[HELIX Electron Build Manager](https://github.com/HELIX-Origin-Dev/helix-electron-build-manager)** — Electron app build & packaging manager TUI & CLI · Windows (PowerShell 5.1 & 7+)
-  <sub>[Repo](https://github.com/HELIX-Origin-Dev/helix-electron-build-manager) · [Docs](https://helix-electron-build-manager.helix-origin.club/) · [Releases](https://github.com/HELIX-Origin-Dev/helix-electron-build-manager/releases)</sub>
 - **[XPlat Lab](https://github.com/HELIX-Origin-Dev/XPlat-Lab)** — Fetchable, checksum-verified Linux test environments (QEMU VMs, Docker/Podman containers; three-pane TUI) · Windows · macOS · Linux (hosts)
-  <sub>[Repo](https://github.com/HELIX-Origin-Dev/XPlat-Lab) · [Docs](https://xplat-lab.helix-origin.club/)</sub>
+  <sub>[Repo](https://github.com/HELIX-Origin-Dev/XPlat-Lab)</sub>
 - **[HELIX Standards](https://github.com/HELIX-Origin-Dev/HELIX-Standards)** — Standards for all major coding agents, with TUI browser · Windows · macOS · Linux
-  <sub>[Repo](https://github.com/HELIX-Origin-Dev/HELIX-Standards) · [Docs](https://helix-standards.helix-origin.club/)</sub>
+  <sub>[Repo](https://github.com/HELIX-Origin-Dev/HELIX-Standards)</sub>
 - **[HELIX Test Lab](https://github.com/HELIX-Origin-Dev/HELIX-Forge)** — Cross-platform test gate: reusable three-OS CI workflows & org tooling · CI (Windows · macOS · Linux)
-  <sub>[Repo](https://github.com/HELIX-Origin-Dev/HELIX-Forge) · [Docs](https://helix-test-lab.helix-origin.club/)</sub>
+  <sub>[Repo](https://github.com/HELIX-Origin-Dev/HELIX-Forge)</sub>
+
+---
+
+## 🧰 Applications & Tools
+
+Our desktop apps and Windows tools — including **Taurifier**, **LZ Launcher**, **NH Reader**, **R34V Player**, **Windows Utility Manager**, **Windows CFA Manager**, **Windows MKLink TUI**, **Dynamic Drive Compaction Manager**, and the music/streaming webwrapper profiles — are developed in private repositories and distributed through the catalogue on the [HELIX Origin Portal](https://www.helix-origin.club/). Taurifier-built apps load their sites natively in the platform webview; downloads, releases, and documentation for each app live on its portal card.
 
 ---
 
@@ -76,7 +47,7 @@
 
 ## Support & Security
 
-- **Bug Reports & Feature Requests:** Open an issue in the relevant project repository.
+- **Bug Reports & Feature Requests:** Open an issue in the relevant public project repository, or start a thread in [Discussions](https://github.com/HELIX-Origin-Dev/.github/discussions).
 - **Security Vulnerabilities:** Report privately via GitHub Security Advisories in the affected repository (see each repository's `SECURITY.md`).
 - **Questions & Community:** Use [Discussions](https://github.com/HELIX-Origin-Dev/.github/discussions) — **Q&A** for project questions, **Ideas** for suggestions, **Polls** for community votes, **Show and tell** for your creations, and the **Announcements** category for release/docs/news posts. Each category has a short intro post to get you started.
 
