@@ -22,9 +22,10 @@ Most HELIX Origin source code now lives in private repositories. This organizati
 
 ## Organization Resources
 
-- **Portal** — [www.helix-origin.club](https://www.helix-origin.club/)
-- **Status & live CI** — [www.helix-origin.club/status](https://www.helix-origin.club/status/)
-- **Edge health worker & docs** — [health.helix-origin.club](https://health.helix-origin.club/)
+- **Portal & app catalogue** — [www.helix-origin.club](https://www.helix-origin.club/)
+- **Store** — [store.helix-origin.club](https://store.helix-origin.club/)
+- **Documentation** — [docs.helix-origin.club](https://docs.helix-origin.club/)
+- **System health, status & APIs** — [health.helix-origin.club](https://health.helix-origin.club/)
 - **Discussions** — [HELIX-Origin-Dev/.github Discussions](https://github.com/HELIX-Origin-Dev/.github/discussions)
 
 Report security vulnerabilities privately via GitHub Security Advisories (see `SECURITY.md`); use Discussions for questions and ideas. © HELIX Origin (`HELIX-Origin-Dev`), MIT licensed.

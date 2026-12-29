@@ -10,7 +10,7 @@
 
 <p>
   <a href="https://www.helix-origin.club/"><img src="https://img.shields.io/badge/Portal-www.helix--origin.club-f43f5e?style=plastic&amp;labelColor=090b12" alt="HELIX Origin Portal" height="22" /></a>
-  <a href="https://www.helix-origin.club/status/"><img src="https://img.shields.io/badge/Status-www.helix--origin.club%2Fstatus-38bdf8?style=plastic&amp;labelColor=090b12" alt="System Status &amp; Live CI" height="22" /></a>
+  <a href="https://health.helix-origin.club/"><img src="https://img.shields.io/badge/Health-health.helix--origin.club-38bdf8?style=plastic&amp;labelColor=090b12" alt="System Health" height="22" /></a>
   <a href="https://github.com/HELIX-Origin-Dev/.github/discussions"><img src="https://img.shields.io/badge/Community-Discussions-818cf8?style=plastic&amp;labelColor=090b12" alt="Discussions" height="22" /></a>
 </p>
 
@@ -35,11 +35,23 @@ Our desktop apps and Windows tools — including **Taurifier**, **LZ Launcher**,
 
 ---
 
+## 🌐 Website & Services
+
+Our website is the public front door for everything HELIX Origin ships, and it runs on the same edge worker that powers our status and catalogue APIs:
+
+- **App Catalogue** — [www.helix-origin.club](https://www.helix-origin.club/): download released builds for Linux (x64/arm64), Windows (x64/arm64), and Android from the live catalogue; only apps with published releases appear, and every release carries `SHA256SUMS.txt` checksums.
+- **Store** — [store.helix-origin.club](https://store.helix-origin.club/): the online store front end for the catalogue, serving the same released apps and their per-app pages.
+- **Documentation** — [docs.helix-origin.club](https://docs.helix-origin.club/): multi-page user and developer documentation covering setup, applications, developer tools (including the Taurifier framework), security, and troubleshooting.
+- **System Health** — [health.helix-origin.club](https://health.helix-origin.club/): real-time status dashboard monitoring every active site and service in the ecosystem, plus the machine-readable surface behind the portal — catalogue release/icon APIs, diagnostics (`/diag`), and the OpenAPI spec (`/openapi.json`).
+
+---
+
 ## 🌐 Organization Resources
 
 - **Organization Portal** — [www.helix-origin.club](https://www.helix-origin.club/)
-- **System Status & Live CI** — [www.helix-origin.club/status](https://www.helix-origin.club/status/)
-- **Domain Edge Health Worker** — [health.helix-origin.club](https://health.helix-origin.club/)
+- **Store** — [store.helix-origin.club](https://store.helix-origin.club/)
+- **Documentation** — [docs.helix-origin.club](https://docs.helix-origin.club/)
+- **System Health & APIs** — [health.helix-origin.club](https://health.helix-origin.club/)
 - **HELIX Origin Brand Kit** — [branding/README.md](../branding/README.md)
 - **Community Discussions** — [HELIX-Origin-Dev/.github Discussions](https://github.com/HELIX-Origin-Dev/.github/discussions)
 
