@@ -14,7 +14,7 @@
   <a href="https://github.com/HELIX-Origin-Dev/.github/discussions"><img src="https://img.shields.io/badge/Community-Discussions-818cf8?style=plastic&amp;labelColor=090b12" alt="Discussions" height="22" /></a>
 </p>
 
-**HELIX Origin** builds clean desktop applications and Windows terminal tools focused on usability, privacy, and modern OS security standards. Most of our source code now lives in private repositories; this GitHub organization hosts our public profile, community health files, and the open projects below. Everything we ship is catalogued on the [HELIX Origin Portal](https://www.helix-origin.club/), and every app's release notes are mirrored publicly on the **[Release Hub](https://github.com/HELIX-Origin-Dev/Release-Hub)** — our GitHub display + support home.
+**HELIX Origin** builds clean desktop applications and Windows terminal tools focused on usability, privacy, and modern OS security standards. Most of our source code lives in public repositories on GitLab; this GitHub organization hosts our public profile, community health files, and the open projects below. Everything we ship is catalogued on the [HELIX Origin Portal](https://www.helix-origin.club/), and every app's release notes are mirrored publicly on the **[Release Hub](https://github.com/HELIX-Origin-Dev/Release-Hub)** — our GitHub display + support home.
 
 ---
 
@@ -31,7 +31,7 @@
 
 ## 🧰 Applications & Tools
 
-Our desktop apps — **LZ Launcher**, **NH Reader**, **Pandora**, **R34V Player**, **R34G Player**, **YouTube**, and **YouTube Music** — along with our Windows tools and the **Taurifier** framework, are developed in private repositories and distributed through the catalogue on the [HELIX Origin Portal](https://www.helix-origin.club/). Taurifier-built apps load their sites natively in the platform webview; downloads live on the store, documentation lives on its portal card, and each app's release notes are mirrored publicly on the [Release Hub](https://github.com/HELIX-Origin-Dev/Release-Hub).
+Our desktop apps — **LZ Launcher**, **NH Reader**, **Pandora**, **R34V Player**, **R34G Player**, **YouTube**, and **YouTube Music** — along with our Windows tools and the **Taurifier** framework, are developed in public repositories on GitLab and distributed through the [App Store](https://store.helix-origin.club/). Taurifier-built apps load their sites natively in the platform webview; downloads live on the store, documentation lives on its portal card, and each app's release notes are mirrored publicly on the [Release Hub](https://github.com/HELIX-Origin-Dev/Release-Hub).
 
 ---
 
@@ -39,7 +39,7 @@ Our desktop apps — **LZ Launcher**, **NH Reader**, **Pandora**, **R34V Player*
 
 Our website is the public front door for everything HELIX Origin ships, and it runs on the same edge worker that powers our status and catalogue APIs:
 
-- **App Catalogue** — [www.helix-origin.club](https://www.helix-origin.club/): download released builds for Linux (x64/arm64), Windows (x64/arm64), and Android from the live catalogue; only apps with published releases appear, and every release carries `SHA256SUMS.txt` checksums.
+- **App Store** — [store.helix-origin.club](https://store.helix-origin.club/): download released builds for Linux, Windows, Android, macOS, and iOS; only apps with published releases appear, and every release carries `SHA256SUMS.txt` checksums.
 - **Store** — [store.helix-origin.club](https://store.helix-origin.club/): the online store front end for the catalogue, serving the same released apps and their per-app pages.
 - **Release Hub (GitHub)** — [HELIX-Origin-Dev/Release-Hub](https://github.com/HELIX-Origin-Dev/Release-Hub): the public display of every app's release notes (slug-prefixed tags, release cards) and the official support hub — file bug reports, feature requests, and app requests there.
 - **Documentation** — [docs.helix-origin.club](https://docs.helix-origin.club/): multi-page user and developer documentation covering setup, applications, developer tools (including the Taurifier framework), security, and troubleshooting.

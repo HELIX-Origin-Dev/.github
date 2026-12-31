@@ -22,7 +22,7 @@ Most HELIX Origin source code now lives in private repositories. This organizati
 
 ## Organization Resources
 
-- **Portal & app catalogue** — [www.helix-origin.club](https://www.helix-origin.club/)
+- **Portal & App Store** — [www.helix-origin.club](https://www.helix-origin.club/)
 - **Store** — [store.helix-origin.club](https://store.helix-origin.club/)
 - **Documentation** — [docs.helix-origin.club](https://docs.helix-origin.club/)
 - **System health, status & APIs** — [health.helix-origin.club](https://health.helix-origin.club/)
