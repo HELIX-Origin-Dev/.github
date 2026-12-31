@@ -22,8 +22,6 @@
 
 - **[XPlat Lab](https://github.com/HELIX-Origin-Dev/XPlat-Lab)** — Fetchable, checksum-verified Linux test environments (QEMU VMs, Docker/Podman containers; three-pane TUI) · Windows · macOS · Linux (hosts)
   <sub>[Repo](https://github.com/HELIX-Origin-Dev/XPlat-Lab)</sub>
-- **[HELIX Standards](https://github.com/HELIX-Origin-Dev/HELIX-Standards)** — Standards for all major coding agents, with TUI browser · Windows · macOS · Linux
-  <sub>[Repo](https://github.com/HELIX-Origin-Dev/HELIX-Standards)</sub>
 - **[HELIX Forge](https://github.com/HELIX-Origin-Dev/HELIX-Forge)** — Cross-platform test gate: reusable three-OS CI workflows & org tooling · CI (Windows · macOS · Linux)
   <sub>[Repo](https://github.com/HELIX-Origin-Dev/HELIX-Forge)</sub>
 

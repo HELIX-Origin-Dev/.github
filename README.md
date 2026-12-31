@@ -10,7 +10,7 @@
 
 This repository is the home of the HELIX Origin GitHub organization profile and the default community health files that apply to every HELIX Origin repository. It is the only repository GitHub renders as the organization page ([github.com/HELIX-Origin-Dev](https://github.com/HELIX-Origin-Dev)); the file that powers that page is [`profile/README.md`](profile/README.md).
 
-Most HELIX Origin source code now lives in private repositories. This organization hosts the public profile, the community health defaults below, and our open projects: [XPlat Lab](https://github.com/HELIX-Origin-Dev/XPlat-Lab), [HELIX Standards](https://github.com/HELIX-Origin-Dev/HELIX-Standards), and [HELIX Forge](https://github.com/HELIX-Origin-Dev/HELIX-Forge). Released applications and tools are catalogued on the [HELIX Origin Portal](https://www.helix-origin.club/).
+Most HELIX Origin source code now lives in public repositories on GitLab. This organization hosts the public profile, the community health defaults below, and our open projects: [XPlat Lab](https://github.com/HELIX-Origin-Dev/XPlat-Lab) and [HELIX Forge](https://github.com/HELIX-Origin-Dev/HELIX-Forge). Released applications and tools are catalogued on the [HELIX Origin Portal](https://www.helix-origin.club/).
 
 ## Contents
 
