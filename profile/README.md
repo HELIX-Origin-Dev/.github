@@ -31,7 +31,7 @@
 
 ## 🧰 Applications & Tools
 
-Our desktop apps — **LZ Launcher**, **NH Reader**, **Pandora**, **R34V Player**, **R34G Player**, **YouTube**, and **YouTube Music** — along with our Windows tools and the **Taurifier** framework (plus its open companion crate and plugin ecosystem: `adshield`, `archive`, `cache`, `metadata`, `process`, `vault`, `worker`, `discord-rpc`, `download-engine`, `mpris`, and `tray`), are developed in public repositories on GitLab and distributed through the [App Store](https://store.helix-origin.club/). Taurifier generates both pure webwrappers and custom-shell apps directly from profiles (`taurifier.json` + generator scripts); downloads live on the store, documentation lives on its portal card, and each app's release notes are mirrored publicly on the [Release Hub](https://github.com/HELIX-Origin-Dev/Release-Hub).
+Our desktop apps — **LZ Launcher**, **NH Reader**, **Pandora**, **R34V Player**, **R34G Player**, **YouTube**, and **YouTube Music** — along with our Windows tools and the **Taurifier** framework (plus its open companion crate and plugin ecosystem: `adshield`, `archive`, `cache`, `metadata`, `process`, `vault`, `worker`, `compat`, `discord-rpc`, `download-engine`, `mpris`, and `tray`), are developed in public repositories on GitLab and distributed through the [App Store](https://store.helix-origin.club/). Taurifier generates both pure webwrappers and custom-shell apps directly from declarative profiles (`taurifier.json`, `styles/`, `shell/inject/`, `shell/frontend/`, and `shell/backend/`); downloads live on the store, documentation lives on its portal card, and each app's release notes are mirrored publicly on the [Release Hub](https://github.com/HELIX-Origin-Dev/Release-Hub).
 
 ---
 
