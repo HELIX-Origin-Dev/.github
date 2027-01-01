@@ -28,6 +28,10 @@
   <sub>[Repo](https://github.com/HELIX-Origin-Dev/HELIX-Forge)</sub>
 - **[Edge Services](https://gitlab.com/HELIX-Origin/edge-services)** — Public Cloudflare Workers, release catalogue proxy, SVG release cards, declarative zone sync, and `cf-admin` CLI/TUI powering `helix-origin.club`
   <sub>[Repo](https://gitlab.com/HELIX-Origin/edge-services) · [Docs](https://docs.helix-origin.club/developer/edge-services)</sub>
+- **[Site Content](https://github.com/HELIX-Origin-Dev/Site-Content)** — Public Markdown docs, hub/store copy, ITCSS stylesheets, and client scripts synced to Cloudflare KV for `www`, `store`, and `docs`
+  <sub>[Repo](https://github.com/HELIX-Origin-Dev/Site-Content) · [Docs](https://docs.helix-origin.club/)</sub>
+- **[HELIX Standards](https://github.com/HELIX-Origin-Dev/HELIX-Standards)** — Public engineering standards, agent rules/skills, automation templates, cross-OS installers, and TUI browser
+  <sub>[Repo](https://github.com/HELIX-Origin-Dev/HELIX-Standards) · [Docs](https://docs.helix-origin.club/developer/standards)</sub>
 
 ---
 
