@@ -10,6 +10,8 @@
 
 <p>
   <a href="https://www.helix-origin.club/"><img src="https://img.shields.io/badge/Portal-www.helix--origin.club-f43f5e?style=plastic&amp;labelColor=090b12" alt="HELIX Origin Portal" height="22" /></a>
+  <a href="https://store.helix-origin.club/"><img src="https://img.shields.io/badge/Store-store.helix--origin.club-22c55e?style=plastic&amp;labelColor=090b12" alt="App Store" height="22" /></a>
+  <a href="https://docs.helix-origin.club/"><img src="https://img.shields.io/badge/Docs-docs.helix--origin.club-38bdf8?style=plastic&amp;labelColor=090b12" alt="Documentation" height="22" /></a>
   <a href="https://health.helix-origin.club/"><img src="https://img.shields.io/badge/Health-health.helix--origin.club-38bdf8?style=plastic&amp;labelColor=090b12" alt="System Health" height="22" /></a>
   <a href="https://github.com/HELIX-Origin-Dev/.github/discussions"><img src="https://img.shields.io/badge/Community-Discussions-818cf8?style=plastic&amp;labelColor=090b12" alt="Discussions" height="22" /></a>
 </p>
