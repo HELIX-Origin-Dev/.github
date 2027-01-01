@@ -1,3 +1,5 @@
+# HELIX Origin — GitHub Profile Repository
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="branding/banners/github-profile-banner-1280x320.png">
@@ -5,8 +7,6 @@
     <img src="branding/banners/github-profile-banner-1280x320.png" alt="HELIX Origin" width="100%" />
   </picture>
 </p>
-
-# HELIX Origin — GitHub Profile Repository
 
 This repository is the home of the HELIX Origin GitHub organization profile and the default community health files that apply to every HELIX Origin repository. It is the only repository GitHub renders as the organization page ([github.com/HELIX-Origin-Dev](https://github.com/HELIX-Origin-Dev)); the file that powers that page is [`profile/README.md`](profile/README.md).
 

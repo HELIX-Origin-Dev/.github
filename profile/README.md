@@ -1,3 +1,5 @@
+# HELIX Origin
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../branding/banners/github-profile-banner-1280x320.png">
@@ -5,8 +7,6 @@
     <img src="../branding/banners/github-profile-banner-1280x320.png" alt="HELIX Origin" width="100%" />
   </picture>
 </p>
-
-# HELIX Origin
 
 <p>
   <a href="https://www.helix-origin.club/"><img src="https://img.shields.io/badge/Portal-www.helix--origin.club-f43f5e?style=plastic&amp;labelColor=090b12" alt="HELIX Origin Portal" height="22" /></a>
@@ -37,7 +37,7 @@
 
 ## 🧰 Applications & Tools
 
-Our desktop apps — **LZ Launcher**, **NH Reader**, **Pandora**, **R34V Player**, **R34G Player**, **YouTube**, and **YouTube Music** — along with our Windows tools and the **Taurifier** framework (plus its open companion crate and plugin ecosystem: `adshield`, `archive`, `cache`, `metadata`, `process`, `vault`, `worker`, `compat`, `discord-rpc`, `download-engine`, `mpris`, and `tray`), are developed in public repositories on GitLab and distributed through the [App Store](https://store.helix-origin.club/). Taurifier generates both pure webwrappers and custom-shell apps directly from declarative profiles (`taurifier.json`, `styles/`, `shell/inject/`, `shell/frontend/`, and `shell/backend/`); downloads live on the store, documentation lives on its portal card, and each app's release notes are mirrored publicly on the [Release Hub](https://github.com/HELIX-Origin-Dev/Release-Hub).
+Our desktop apps — **Gemini**, **LZ Launcher**, **NH Reader**, **Pandora**, **R34V Player**, **R34G Player**, **YouTube**, and **YouTube Music** — along with our Windows tools and the **Taurifier** framework (plus its open companion crate and plugin ecosystem: `adshield`, `archive`, `cache`, `metadata`, `process`, `vault`, `worker`, `compat`, `discord-rpc`, `download-engine`, `mpris`, and `tray`), are developed in public repositories on GitLab and distributed through the [App Store](https://store.helix-origin.club/). Taurifier generates both pure webwrappers and custom-shell apps directly from declarative profiles (`taurifier.json`, `styles/`, `shell/inject/`, `shell/frontend/`, and `shell/backend/`); downloads live on the store, documentation lives on its portal card, and each app's release notes are mirrored publicly on the [Release Hub](https://github.com/HELIX-Origin-Dev/Release-Hub).
 
 ---
 
