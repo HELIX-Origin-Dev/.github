@@ -26,6 +26,8 @@
   <sub>[Repo](https://github.com/HELIX-Origin-Dev/XPlat-Lab)</sub>
 - **[HELIX Forge](https://github.com/HELIX-Origin-Dev/HELIX-Forge)** — Cross-platform test gate: reusable three-OS CI workflows & org tooling · CI (Windows · macOS · Linux)
   <sub>[Repo](https://github.com/HELIX-Origin-Dev/HELIX-Forge)</sub>
+- **[Edge Services](https://gitlab.com/HELIX-Origin/edge-services)** — Public Cloudflare Workers, release catalogue proxy, SVG release cards, declarative zone sync, and `cf-admin` CLI/TUI powering `helix-origin.club`
+  <sub>[Repo](https://gitlab.com/HELIX-Origin/edge-services) · [Docs](https://docs.helix-origin.club/developer/edge-services)</sub>
 
 ---
 
@@ -37,7 +39,7 @@ Our desktop apps — **LZ Launcher**, **NH Reader**, **Pandora**, **R34V Player*
 
 ## 🌐 Website & Services
 
-Our website is the public front door for everything HELIX Origin ships, and it runs on the same edge worker that powers our status and catalogue APIs:
+Our website is the public front door for everything HELIX Origin ships, powered by the open **[Edge Services](https://gitlab.com/HELIX-Origin/edge-services)** Cloudflare Workers ([developer guide](https://docs.helix-origin.club/developer/edge-services)):
 
 - **App Store** — [store.helix-origin.club](https://store.helix-origin.club/): download released builds for Linux, Windows, Android, macOS, and iOS; only apps with published releases appear, and every release carries `SHA256SUMS.txt` checksums.
 - **Store** — [store.helix-origin.club](https://store.helix-origin.club/): the online store front end for the catalogue, serving the same released apps and their per-app pages.
